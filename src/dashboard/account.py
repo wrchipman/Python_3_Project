@@ -13,7 +13,7 @@ from dashboard.logging_config import get_logger
 logger = get_logger(__name__)
 
 
-class Account(BaseAccount):
+class Account(BaseAccount, account_type="checking"):
     """Represents a single financial account (checking, savings, or credit).
 
     Class Attributes:

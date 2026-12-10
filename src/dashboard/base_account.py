@@ -1,7 +1,7 @@
 """Abstract base class for all account types in the Personal Finance Dashboard."""
 
 from abc import ABC, abstractmethod
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 AccountType = Literal["checking", "savings", "credit"]
 
@@ -13,6 +13,13 @@ class BaseAccount(ABC):
     SavingsAccount, or any future account type — must implement all
     five methods below, and provide balance, to be instantiable.
     """
+
+    registry: ClassVar[dict[str, type["BaseAccount"]]] = {}
+
+    def __init_subclass__(cls, account_type: AccountType, **kwargs: Any) -> None:
+        """Register every subclass under the account type on its class statement."""
+        super().__init_subclass__(**kwargs)
+        BaseAccount.registry[account_type] = cls
 
     @property
     @abstractmethod

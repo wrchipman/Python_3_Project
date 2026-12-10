@@ -13,6 +13,7 @@ from functools import total_ordering
 from typing import Any
 
 from dashboard.exceptions import FileLoadError, ValidationError
+from dashboard.validators import ValidatedAmount
 
 
 @total_ordering
@@ -21,13 +22,20 @@ class Transaction:
 
     A transaction records a monetary movement — an amount, the date
     it occurred, a category, the account it belongs to, and an
-    optional description. All fields are read-only after creation.
+    optional description. Every field except amount is read-only after
+    creation.
+
+    Attributes:
+        amount: A non-negative int or float (bool is rejected). It is
+            checked on construction and on every assignment. Reading
+            Transaction.amount from the class raises AttributeError.
 
     Class Attributes:
         DATE_FORMAT: The expected string format for the date field.
     """
 
     DATE_FORMAT = "%Y-%m-%d"
+    amount = ValidatedAmount()
 
     def __init__(
         self,
@@ -40,8 +48,7 @@ class Transaction:
         """Initialize a new Transaction.
 
         Args:
-            amount: The transaction amount. Must be a positive
-                number.
+            amount: The transaction amount. Zero or more.
             date: The transaction date as a "%Y-%m-%d" string.
             category: The transaction's category (e.g., "Groceries").
             account_name: The name of the Account this transaction
@@ -50,28 +57,15 @@ class Transaction:
                 to an empty string.
 
         Raises:
-            ValueError: If amount is not a positive int or float, or
-                if date does not match DATE_FORMAT.
+            ValueError: If amount is not a non-negative int or float,
+                or if date does not match DATE_FORMAT.
         """
-        self._validate_amount(amount)
         self._validate_date(date)
-        self._amount = amount
+        self.amount = amount
         self._date = date
         self._category = category
         self._account_name = account_name
         self._description = description
-
-    def _validate_amount(self, amount: object) -> None:
-        """Raise ValueError if amount is not a positive number.
-
-        Args:
-            amount: The value to validate.
-
-        Raises:
-            ValueError: If amount is not a positive int or float.
-        """
-        if not Transaction.is_valid_amount(amount):
-            raise ValueError(f"amount must be a positive number, got {amount!r}")
 
     def _validate_date(self, date: str) -> None:
         """Raise ValueError if date does not match DATE_FORMAT.
@@ -88,11 +82,6 @@ class Transaction:
             raise ValueError(
                 f"date must match format {Transaction.DATE_FORMAT}, got {date!r}"
             ) from exc
-
-    @property
-    def amount(self) -> float:
-        """float: The transaction amount (read-only)."""
-        return self._amount
 
     @property
     def date(self) -> str:

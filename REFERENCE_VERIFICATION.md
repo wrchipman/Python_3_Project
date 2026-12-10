@@ -57,3 +57,18 @@ Package versions are pinned in requirements.txt.
 - PASS L_03_99
 - PASS L_04_99
 - PASS L_05_99
+
+## lesson_6
+
+- PASS editable install
+- PASS import every module
+- PASS unittest
+- PASS CLI starts and exits
+- PASS mypy --strict src/dashboard
+- PASS ruff check src/dashboard
+- PASS L_01_99
+- PASS L_02_99
+- PASS L_03_99
+- PASS L_04_99
+- PASS L_05_99
+- PASS L_06_99

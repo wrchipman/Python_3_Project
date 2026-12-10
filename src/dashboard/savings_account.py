@@ -10,7 +10,7 @@ from typing import Any
 from dashboard.account import Account
 
 
-class SavingsAccount(Account):
+class SavingsAccount(Account, account_type="savings"):
     """An Account that accrues interest at a fixed rate.
 
     Attributes inherited from Account: name, account_type, balance.

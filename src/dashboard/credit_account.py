@@ -20,7 +20,7 @@ from dashboard.logging_config import get_logger
 logger = get_logger(__name__)
 
 
-class CreditAccount(Account):
+class CreditAccount(Account, account_type="credit"):
     """An Account that permits a negative balance up to a credit limit.
 
     Attributes inherited from Account: name, account_type, balance

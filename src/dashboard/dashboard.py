@@ -14,6 +14,7 @@ from types import TracebackType
 from typing import Any, Literal
 
 from dashboard.account import Account
+from dashboard.account_collection import AccountCollection
 from dashboard.category import Category
 from dashboard.credit_account import CreditAccount
 from dashboard.decorators import logged_call
@@ -47,6 +48,11 @@ class Dashboard:
     """Owns and coordinates the accounts, transactions, and categories
     that make up a Personal Finance Dashboard session, and drives the
     interactive CLI loop.
+
+    net_worth is answered by __getattr__, which Python calls only after
+    normal lookup fails. __getattribute__ would run on every attribute
+    access, including the ones this method needs to read, so it is
+    easy to recurse forever and slows everything else for no gain.
     """
 
     def __init__(self) -> None:
@@ -54,6 +60,15 @@ class Dashboard:
         self._accounts: list[Account] = []
         self._transactions: list[Transaction] = []
         self._categories: list[Category] = []
+
+    def __getattr__(self, name: str) -> float:
+        """Compute net_worth on each read; any other missing name is an error."""
+        if name != "net_worth":
+            raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}")
+        accounts = AccountCollection[Account]()
+        for account in self._accounts:
+            accounts.add(account)
+        return sum((account.balance for account in accounts), 0.0)
 
     def add_account(self, account: Account) -> None:
         """Add an account to the dashboard's in-memory collection.

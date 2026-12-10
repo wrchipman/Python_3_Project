@@ -38,10 +38,15 @@ class TestTransaction(unittest.TestCase):
         reconstructed = Transaction.from_dict(original.to_dict())
         self.assertEqual(reconstructed, original)
 
-    def test_zero_amount_raises_value_error(self) -> None:
-        """Direct construction with a zero amount raises ValueError."""
+    def test_zero_amount_is_accepted(self) -> None:
+        """Zero is a valid amount from Course 3 on."""
+        self.assertEqual(Transaction(0.0, "2026-01-03", "Groceries", "Checking").amount, 0.0)
+
+    def test_negative_assignment_raises_value_error(self) -> None:
+        """Assigning a negative amount is rejected like constructing with one."""
+        t = Transaction(5.0, "2026-01-03", "Groceries", "Checking")
         with self.assertRaises(ValueError):
-            Transaction(0.0, "2026-01-03", "Groceries", "Checking")
+            t.amount = -1
 
     def test_negative_amount_raises_value_error(self) -> None:
         """Direct construction with a negative amount raises ValueError."""

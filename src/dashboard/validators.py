@@ -115,3 +115,25 @@ def validate_category_name(raw: str) -> str:
     if len(stripped) > 50:
         raise ValidationError(f"category name cannot exceed 50 characters, got {len(stripped)}")
     return stripped
+
+
+class ValidatedAmount:
+    """Descriptor for a non-negative amount.
+
+    Each instance keeps its value under a private name. Reading the
+    attribute from the class itself raises AttributeError.
+    """
+
+    def __set_name__(self, owner: type, name: str) -> None:
+        self._private_name = f"_{name}"
+
+    def __get__(self, instance: object, owner: type | None = None) -> float:
+        if instance is None:
+            raise AttributeError("amount exists only on instances")
+        value: float = getattr(instance, self._private_name)
+        return value
+
+    def __set__(self, instance: object, value: float) -> None:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not value >= 0:
+            raise ValueError(f"amount must be a non-negative number, got {value!r}")
+        setattr(instance, self._private_name, value)
