@@ -16,6 +16,12 @@ class TransactionOut(BaseModel):
     date: date
 
 
+class TransactionCreate(BaseModel):
+    amount: float
+    category: str
+    date: date
+
+
 class AccountOut(BaseModel):
     id: str
     type: str
