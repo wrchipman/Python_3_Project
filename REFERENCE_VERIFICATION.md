@@ -168,3 +168,25 @@ Package versions are pinned in requirements.txt.
 - PASS L_10_99
 - PASS L_11_99
 - Pickling failure reproduced: TypeError: cannot pickle '_thread.lock' object. Timings: sync 3.80 s, threaded 2.67 s, multiprocess 1.22-1.31 s. Importer also checked with the spawn start method (Windows default).
+
+## lesson_12
+
+- PASS editable install
+- PASS import every module
+- PASS unittest
+- PASS CLI starts and exits
+- PASS mypy --strict src/dashboard
+- PASS ruff check src/dashboard
+- PASS L_01_99
+- PASS L_02_99
+- PASS L_03_99
+- PASS L_04_99
+- PASS L_05_99
+- PASS L_06_99
+- PASS L_07_99
+- PASS L_08_99
+- PASS L_09_99
+- PASS L_10_99
+- PASS L_11_99
+- PASS L_12_99
+- Timings: sync 3.8 s, threaded 2.7 s, multiprocess 1.25 s, asyncio 2.76 s.

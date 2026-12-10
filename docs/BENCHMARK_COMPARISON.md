@@ -17,6 +17,7 @@ file path crosses now, and the worker opens the file itself.
 | Synchronous | 3.80 s |
 | Threaded | 2.67 s |
 | Multiprocess | 1.25 s |
+| Asyncio | 2.76 s |
 
 ## Conclusion
 
@@ -26,3 +27,7 @@ Threads cannot run that Python code in parallel, so the threaded gain is about
 the size of the waiting. Processes each have their own interpreter, so they
 overlap the work as well as the waiting and finish fastest, even after paying to
 start workers and pickle the results back.
+
+Asyncio lands next to threads (2.76 s against 2.67 s) for the same reason: it
+overlaps the I/O-bound waiting and does the CPU-bound parsing one piece at a
+time. Here it was not faster than threads; the two are within noise of each other.

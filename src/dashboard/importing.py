@@ -1,5 +1,6 @@
 """Importing transaction statement files."""
 
+import asyncio
 import csv
 import io
 import threading
@@ -7,6 +8,8 @@ import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from typing import Final, TypedDict
+
+import aiofiles
 
 from dashboard.transaction import Transaction
 
@@ -96,3 +99,17 @@ def import_statements_multiprocess(
     """Parse one file per job on a process pool; results keep the file order."""
     with ProcessPoolExecutor(max_workers=max_workers) as pool:
         return [t for part in pool.map(_parse_file_worker, file_paths) for t in part]
+
+
+async def parse_file(path: Path) -> list[Transaction]:
+    """Read and parse one statement file without blocking the event loop on I/O."""
+    await asyncio.sleep(SIMULATED_FILE_LATENCY)
+    async with aiofiles.open(path, encoding="utf-8") as f:
+        text = await f.read()
+    return _parse_statement(text)
+
+
+async def import_statements_async(file_paths: list[Path]) -> list[Transaction]:
+    """Parse every file concurrently; results keep the file order."""
+    results = await asyncio.gather(*(parse_file(p) for p in file_paths))
+    return [t for part in results for t in part]
