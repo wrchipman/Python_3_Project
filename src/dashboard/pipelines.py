@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Generator, Iterable, Iterator
 from datetime import date, datetime
+from functools import cache
 
 from dashboard.category import Category
 from dashboard.transaction import Transaction
@@ -44,3 +45,9 @@ def running_total() -> Generator[float, Transaction, None]:
     while True:
         transaction = yield balance
         balance += transaction.amount
+
+
+@cache
+def month_bucket(d: date) -> str:
+    """Return the year and month of a date, for example "2025-03"."""
+    return f"{d.year:04d}-{d.month:02d}"

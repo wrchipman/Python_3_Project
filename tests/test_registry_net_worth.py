@@ -11,12 +11,14 @@ class TestRegistryAndNetWorth(unittest.TestCase):
     def test_registry_keys(self) -> None:
         self.assertEqual(sorted(BaseAccount.registry), ["checking", "credit", "savings"])
 
-    def test_net_worth_is_computed_not_stored(self) -> None:
+    def test_net_worth_is_cached_until_invalidated(self) -> None:
         dashboard = Dashboard()
         account = Account("a", "checking", 10.0)
         dashboard.add_account(account)
         self.assertEqual(dashboard.net_worth, 10.0)
         account.deposit(5.0)
-        self.assertEqual(dashboard.net_worth, 15.0)
-        self.assertNotIn("net_worth", dashboard.__dict__)
+        self.assertEqual(dashboard.net_worth, 10.0)  # stored; deposit bypasses Dashboard
+        self.assertIn("net_worth", dashboard.__dict__)
+        dashboard.add_account(Account("b", "checking", 1.0))
+        self.assertEqual(dashboard.net_worth, 16.0)
         self.assertFalse(hasattr(dashboard, "typo"))

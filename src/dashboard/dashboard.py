@@ -10,6 +10,7 @@ per transaction, caching the (year, month) pair alongside it.
 import math
 from collections.abc import Iterator
 from datetime import date, datetime
+from functools import cached_property
 from types import TracebackType
 from typing import Any, Literal
 
@@ -50,11 +51,6 @@ class Dashboard:
     """Owns and coordinates the accounts, transactions, and categories
     that make up a Personal Finance Dashboard session, and drives the
     interactive CLI loop.
-
-    net_worth is answered by __getattr__, which Python calls only after
-    normal lookup fails. __getattribute__ would run on every attribute
-    access, including the ones this method needs to read, so it is
-    easy to recurse forever and slows everything else for no gain.
     """
 
     def __init__(self) -> None:
@@ -64,14 +60,21 @@ class Dashboard:
         self._categories: list[Category] = []
         self._cache = AccountCache()
 
-    def __getattr__(self, name: str) -> float:
-        """Compute net_worth on each read; any other missing name is an error."""
-        if name != "net_worth":
-            raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}")
+    @cached_property
+    def net_worth(self) -> float:
+        """Total of all account balances, stored until it is invalidated.
+
+        A deposit or withdrawal made directly on an account does not pass
+        through the Dashboard, so the stored value does not see it.
+        """
         accounts = AccountCollection[Account]()
         for account in self._accounts:
             accounts.add(account)
         return sum((account.balance for account in accounts), 0.0)
+
+    def _invalidate_net_worth(self) -> None:
+        """Discard the stored net_worth so the next read computes it again."""
+        self.__dict__.pop("net_worth", None)
 
     def get_account(self, account_id: str) -> BaseAccount:
         """Return the account with this id, from the cache when possible.
@@ -95,6 +98,7 @@ class Dashboard:
             account: An Account (or subclass) instance to add.
         """
         self._accounts.append(account)
+        self._invalidate_net_worth()
 
     @logged_call
     def add_transaction(self, transaction: Transaction) -> None:
@@ -104,6 +108,7 @@ class Dashboard:
             transaction: A Transaction instance to add.
         """
         self._transactions.append(transaction)
+        self._invalidate_net_worth()
 
     def add_category(self, category: Category) -> None:
         """Add a category to the dashboard's in-memory collection.
@@ -123,6 +128,7 @@ class Dashboard:
         self._accounts = load_accounts(ACCOUNTS_FILE)
         self._categories = load_categories(CATEGORIES_FILE)
         self._transactions = load_transactions(TRANSACTIONS_FILE)
+        self._invalidate_net_worth()
 
     def save(self) -> None:
         """Save all three collections to their JSON/CSV files.

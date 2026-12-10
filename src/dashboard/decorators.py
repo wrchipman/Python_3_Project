@@ -20,3 +20,21 @@ def logged_call(func: Callable[P, R]) -> Callable[P, R]:
         return func(*args, **kwargs)
 
     return wrapper
+
+
+def retry(times: int) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    """Call the function up to times times in total, re-raising the last failure."""
+
+    def decorate(func: Callable[P, R]) -> Callable[P, R]:
+        @functools.wraps(func)
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+            for _ in range(times - 1):
+                try:
+                    return func(*args, **kwargs)
+                except Exception:
+                    logger.warning("retrying %s", func.__name__, exc_info=True)
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    return decorate
