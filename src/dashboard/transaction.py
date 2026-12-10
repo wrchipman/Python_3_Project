@@ -8,6 +8,7 @@ construction via Transaction(...) is unaffected — it still goes
 through _validate_amount/_validate_date, which still raise ValueError.
 """
 
+import weakref
 from datetime import datetime
 from functools import total_ordering
 from typing import Any
@@ -37,7 +38,8 @@ class Transaction:
 
     DATE_FORMAT = "%Y-%m-%d"
     amount = ValidatedAmount()
-    account: BaseAccount | None = None  # set only by Account.add_transaction
+    # Set only by Account.add_transaction. Not saved, compared, or pickled.
+    account: weakref.ref[BaseAccount] | None = None
 
     def __init__(
         self,
@@ -174,6 +176,10 @@ class Transaction:
             account_name=data["account_name"],
             description=data.get("description", ""),
         )
+
+    def __getstate__(self) -> dict[str, Any]:
+        """Leave the weak reference out of pickles; it cannot be pickled."""
+        return {key: value for key, value in self.__dict__.items() if key != "account"}
 
     @staticmethod
     def is_valid_amount(amount: object) -> bool:

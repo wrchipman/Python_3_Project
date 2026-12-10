@@ -4,6 +4,7 @@ deposit() and withdraw() now log their outcomes in addition to
 raising ValidationError/AccountError on failure.
 """
 
+import weakref
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
@@ -107,7 +108,7 @@ class Account(BaseAccount, account_type="checking"):
     def add_transaction(self, transaction: "Transaction") -> None:
         """Record a transaction on this account. The balance does not change."""
         self._transactions.append(transaction)
-        transaction.account = self
+        transaction.account = weakref.ref(self)
 
     def deposit(self, amount: float) -> bool:
         """Add funds to the account balance.
