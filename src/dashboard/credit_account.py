@@ -27,7 +27,14 @@ class CreditAccount(Account, account_type="credit"):
     (with a permissive lower bound overridden below).
     """
 
-    def __init__(self, name: str, balance: float = 0.0, credit_limit: float = 1000.0) -> None:
+    def __init__(
+        self,
+        name: str,
+        balance: float = 0.0,
+        credit_limit: float = 1000.0,
+        *,
+        id: str | None = None,
+    ) -> None:
         """Initialize a new CreditAccount.
 
         Args:
@@ -49,7 +56,7 @@ class CreditAccount(Account, account_type="credit"):
         ):
             raise ValueError(f"credit_limit must be a positive number, got {credit_limit!r}")
         self._credit_limit = float(credit_limit)
-        super().__init__(name=name, account_type="credit", balance=balance)
+        super().__init__(name=name, account_type="credit", balance=balance, id=id)
 
     @property
     def credit_limit(self) -> float:
@@ -153,6 +160,7 @@ class CreditAccount(Account, account_type="credit"):
             name=data["name"],
             balance=float(data.get("balance", 0.0)),
             credit_limit=float(data.get("credit_limit", 1000.0)),
+            id=data.get("id"),
         )
 
     def get_summary(self) -> str:

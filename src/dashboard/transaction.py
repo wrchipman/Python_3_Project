@@ -12,6 +12,7 @@ from datetime import datetime
 from functools import total_ordering
 from typing import Any
 
+from dashboard.base_account import BaseAccount
 from dashboard.exceptions import FileLoadError, ValidationError
 from dashboard.validators import ValidatedAmount
 
@@ -36,6 +37,7 @@ class Transaction:
 
     DATE_FORMAT = "%Y-%m-%d"
     amount = ValidatedAmount()
+    account: BaseAccount | None = None  # set only by Account.add_transaction
 
     def __init__(
         self,

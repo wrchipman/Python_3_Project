@@ -4,11 +4,15 @@ deposit() and withdraw() now log their outcomes in addition to
 raising ValidationError/AccountError on failure.
 """
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
+from uuid import uuid4
 
 from dashboard.base_account import AccountType, BaseAccount
 from dashboard.exceptions import AccountError, ValidationError
 from dashboard.logging_config import get_logger
+
+if TYPE_CHECKING:
+    from dashboard.transaction import Transaction
 
 logger = get_logger(__name__)
 
@@ -26,7 +30,14 @@ class Account(BaseAccount, account_type="checking"):
     VALID_TYPES = {"checking", "savings", "credit"}
     account_count = 0
 
-    def __init__(self, name: str, account_type: AccountType, balance: float = 0.0) -> None:
+    def __init__(
+        self,
+        name: str,
+        account_type: AccountType,
+        balance: float = 0.0,
+        *,
+        id: str | None = None,
+    ) -> None:
         """Initialize a new Account.
 
         Args:
@@ -40,6 +51,8 @@ class Account(BaseAccount, account_type="checking"):
                 balance is negative.
         """
         self._validate_type(account_type)
+        self.id = id or uuid4().hex
+        self._transactions: list[Transaction] = []
         self._name = name
         self._account_type = account_type
         self.balance = balance  # goes through the setter for validation
@@ -90,6 +103,11 @@ class Account(BaseAccount, account_type="checking"):
         if value < 0:
             raise ValueError(f"balance cannot be negative, got {value}")
         self._balance = float(value)
+
+    def add_transaction(self, transaction: "Transaction") -> None:
+        """Record a transaction on this account. The balance does not change."""
+        self._transactions.append(transaction)
+        transaction.account = self
 
     def deposit(self, amount: float) -> bool:
         """Add funds to the account balance.
@@ -170,6 +188,7 @@ class Account(BaseAccount, account_type="checking"):
             get the correct value automatically via super().to_dict()).
         """
         return {
+            "id": self.id,
             "name": self.name,
             "account_type": self.account_type,
             "balance": self.balance,
@@ -191,6 +210,7 @@ class Account(BaseAccount, account_type="checking"):
             name=data["name"],
             account_type=data["account_type"],
             balance=float(data.get("balance", 0.0)),
+            id=data.get("id"),
         )
 
     @classmethod

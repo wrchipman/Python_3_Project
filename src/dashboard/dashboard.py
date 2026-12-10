@@ -15,6 +15,8 @@ from typing import Any, Literal
 
 from dashboard.account import Account
 from dashboard.account_collection import AccountCollection
+from dashboard.base_account import BaseAccount
+from dashboard.cache import AccountCache
 from dashboard.category import Category
 from dashboard.credit_account import CreditAccount
 from dashboard.decorators import logged_call
@@ -60,6 +62,7 @@ class Dashboard:
         self._accounts: list[Account] = []
         self._transactions: list[Transaction] = []
         self._categories: list[Category] = []
+        self._cache = AccountCache()
 
     def __getattr__(self, name: str) -> float:
         """Compute net_worth on each read; any other missing name is an error."""
@@ -69,6 +72,21 @@ class Dashboard:
         for account in self._accounts:
             accounts.add(account)
         return sum((account.balance for account in accounts), 0.0)
+
+    def get_account(self, account_id: str) -> BaseAccount:
+        """Return the account with this id, from the cache when possible.
+
+        Raises:
+            KeyError: If the dashboard has no account with this id.
+        """
+        cached = self._cache.get(account_id)
+        if cached is not None:
+            return cached
+        for account in self._accounts:
+            if account.id == account_id:
+                self._cache.put(account)
+                return account
+        raise KeyError(account_id)
 
     def add_account(self, account: Account) -> None:
         """Add an account to the dashboard's in-memory collection.

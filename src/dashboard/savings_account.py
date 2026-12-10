@@ -16,7 +16,14 @@ class SavingsAccount(Account, account_type="savings"):
     Attributes inherited from Account: name, account_type, balance.
     """
 
-    def __init__(self, name: str, balance: float = 0.0, interest_rate: float = 0.05) -> None:
+    def __init__(
+        self,
+        name: str,
+        balance: float = 0.0,
+        interest_rate: float = 0.05,
+        *,
+        id: str | None = None,
+    ) -> None:
         """Initialize a new SavingsAccount.
 
         Args:
@@ -34,7 +41,7 @@ class SavingsAccount(Account, account_type="savings"):
         if not (0.0 <= interest_rate <= 1.0):
             raise ValueError(f"interest_rate must be between 0.0 and 1.0, got {interest_rate!r}")
         self._interest_rate = float(interest_rate)
-        super().__init__(name=name, account_type="savings", balance=balance)
+        super().__init__(name=name, account_type="savings", balance=balance, id=id)
 
     @property
     def interest_rate(self) -> float:
@@ -79,6 +86,7 @@ class SavingsAccount(Account, account_type="savings"):
             name=data["name"],
             balance=float(data.get("balance", 0.0)),
             interest_rate=float(data.get("interest_rate", 0.05)),
+            id=data.get("id"),
         )
 
     def get_summary(self) -> str:

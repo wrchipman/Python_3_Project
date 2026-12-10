@@ -15,6 +15,7 @@ class BaseAccount(ABC):
     """
 
     registry: ClassVar[dict[str, type["BaseAccount"]]] = {}
+    id: str
 
     def __init_subclass__(cls, account_type: AccountType, **kwargs: Any) -> None:
         """Register every subclass under the account type on its class statement."""
