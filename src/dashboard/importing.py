@@ -2,6 +2,7 @@
 
 import csv
 import io
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -55,20 +56,28 @@ class ImportStats:
     """Row count shared by the worker threads of one import."""
 
     def __init__(self) -> None:
+        self._lock = threading.Lock()
         self.rows_processed: int = 0
 
     def increment(self, count: int) -> None:
-        current = self.rows_processed
-        time.sleep(0)
-        self.rows_processed = current + count
+        with self._lock:
+            current = self.rows_processed
+            time.sleep(0)
+            self.rows_processed = current + count
 
 
 def import_statements_threaded(file_paths: list[Path], max_workers: int = 4) -> list[Transaction]:
     """Read and parse the files on a thread pool; results keep the file order."""
     stats = ImportStats()
+    # The waits overlap; the parsing takes turns. datetime.strptime has an
+    # internal lock, and threads fighting over it on several cores are far
+    # slower than running one after another.
+    parse_lock = threading.Lock()
 
     def parse_one(file_path: Path) -> list[Transaction]:
-        transactions = _parse_statement(_read_statement(file_path))
+        text = _read_statement(file_path)
+        with parse_lock:
+            transactions = _parse_statement(text)
         stats.increment(len(transactions))
         return transactions
 
