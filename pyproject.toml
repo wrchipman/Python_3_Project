@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "personal-finance-dashboard"
 version = "2.0.0"
 requires-python = ">=3.11"
-dependencies = ["aiofiles", "sqlalchemy>=2.0,<2.1", "alembic", "httpx", "fastapi", "uvicorn"]
+dependencies = ["aiofiles", "sqlalchemy>=2.0,<2.1", "alembic", "httpx", "fastapi", "uvicorn", "python-multipart"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

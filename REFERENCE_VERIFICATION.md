@@ -359,3 +359,33 @@ Package versions are pinned in requirements.txt.
 - PASS L_16_99_mig
 - PASS L_17_99
 - PASS L_18_18
+
+## lesson_19
+
+- PASS editable install
+- PASS import every module
+- PASS unittest
+- PASS CLI starts and exits
+- PASS mypy --strict src/dashboard
+- PASS ruff check src/dashboard
+- PASS L_01_99
+- PASS L_03_99
+- PASS L_04_99
+- PASS L_05_99
+- PASS L_06_99
+- PASS L_07_99
+- PASS L_08_99
+- PASS L_09_99
+- PASS L_11_99
+- PASS L_12_99
+- PASS L_14_99
+- PASS L_15_99
+- PASS L_16_99
+- PASS L_16_99_l02
+- PASS L_16_99_mig
+- PASS L_17_99
+- PASS L_18_99
+- PASS L_19_19
+- PASS L_19_99
+- verify_api_key checked: unset key 403, right key passes, wrong key 403.
+- Server checks passed (200/404/403/422/422, import counts, 409 for unknown import account). Known gap: negative amount gives 500. ../ upload is accepted until Lesson 20.
