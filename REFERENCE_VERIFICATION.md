@@ -43,3 +43,17 @@ Package versions are pinned in requirements.txt.
 - PASS L_03_99
 - PASS L_04_99
 - Commit hooks: a deliberate type error was blocked by the mypy hook (ruff-pre-commit v0.17.7).
+
+## lesson_5
+
+- PASS editable install
+- PASS import every module
+- PASS unittest
+- PASS CLI starts and exits
+- PASS mypy --strict src/dashboard
+- PASS ruff check src/dashboard
+- PASS L_01_99
+- PASS L_02_99
+- PASS L_03_99
+- PASS L_04_99
+- PASS L_05_99

@@ -1,6 +1,6 @@
 """A generic container for accounts of one account type."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Generic, TypeVar
 
 from dashboard.base_account import BaseAccount
@@ -17,6 +17,10 @@ class AccountCollection(Generic[T]):
     def add(self, account: T) -> None:
         """Store an account in the collection."""
         self._accounts.append(account)
+
+    def __iter__(self) -> Iterator[T]:
+        """Return a new, independent iterator on every call."""
+        yield from self._accounts
 
     def filter_by(self, predicate: Callable[[T], bool]) -> list[T]:
         """Return the accounts for which predicate returns True."""
