@@ -15,7 +15,7 @@ where = ["src"]
 "dashboard.db" = ["schema.sql"]
 
 [project.optional-dependencies]
-dev = ["mypy", "ruff", "pre-commit", "types-aiofiles"]
+dev = ["mypy", "ruff", "pre-commit", "types-aiofiles", "pip-audit"]
 
 [tool.mypy]
 mypy_path = "src"

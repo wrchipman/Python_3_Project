@@ -1,6 +1,7 @@
 """What the routes receive through Depends."""
 
 import os
+import secrets
 from functools import cache
 from pathlib import Path
 
@@ -35,6 +36,6 @@ def get_account_repository() -> AccountRepository:
 
 
 async def verify_api_key(x_api_key: str = Header(...)) -> None:
-    expected = os.environ.get("DASHBOARD_API_KEY")
-    if expected is None or x_api_key != expected:
+    expected = os.environ["DASHBOARD_API_KEY"]  # unset is a server error, not a bad key
+    if not secrets.compare_digest(x_api_key.encode(), expected.encode()):
         raise HTTPException(status_code=403, detail="Invalid API key")
