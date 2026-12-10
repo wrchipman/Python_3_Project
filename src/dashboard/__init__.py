@@ -10,28 +10,28 @@ this module's exports lesson by lesson as they are built:
     - validators -> Lesson 19 (this lesson)
 """
 
-from dashboard.exceptions import (
-    DashboardError,
-    ValidationError,
-    AccountError,
-    FileLoadError,
-    FileSaveError,
-)
 # Account is the base class for all account types. CreditAccount and
 # SavingsAccount are specialized subclasses, each defined in its own
 # file (credit_account.py, savings_account.py), that inherit from it.
 from dashboard.account import Account
-from dashboard.credit_account import CreditAccount
-from dashboard.savings_account import SavingsAccount
 from dashboard.base_account import BaseAccount
-from dashboard.transaction import Transaction
 from dashboard.category import Category
+from dashboard.credit_account import CreditAccount
 from dashboard.dashboard import Dashboard
+from dashboard.exceptions import (
+    AccountError,
+    DashboardError,
+    FileLoadError,
+    FileSaveError,
+    ValidationError,
+)
+from dashboard.savings_account import SavingsAccount
+from dashboard.transaction import Transaction
 from dashboard.validators import (
-    validate_amount,
-    validate_date,
     validate_account_type,
+    validate_amount,
     validate_category_name,
+    validate_date,
 )
 
 __all__ = [

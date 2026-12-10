@@ -1,6 +1,7 @@
 """A generic container for accounts of one account type."""
 
-from typing import Callable, Generic, TypeVar
+from collections.abc import Callable
+from typing import Generic, TypeVar
 
 from dashboard.base_account import BaseAccount
 

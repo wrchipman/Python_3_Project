@@ -12,7 +12,15 @@ dependencies = []
 where = ["src"]
 
 [project.optional-dependencies]
-dev = ["mypy"]
+dev = ["mypy", "ruff", "pre-commit"]
 
 [tool.mypy]
 mypy_path = "src"
+strict = true
+files = ["src/dashboard"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

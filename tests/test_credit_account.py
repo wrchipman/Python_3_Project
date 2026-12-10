@@ -16,7 +16,7 @@ class TestCreditAccount(unittest.TestCase):
         self.assertEqual(account.balance, -200.0)
 
     def test_charge_exceeding_credit_limit_raises_account_error(self) -> None:
-        """A charge that would exceed credit_limit raises AccountError and leaves balance unchanged."""
+        """A charge over credit_limit raises AccountError and leaves the balance unchanged."""
         account = CreditAccount("Rewards Card", balance=0.0, credit_limit=500.0)
         with self.assertRaises(AccountError):
             account.withdraw(600.0)

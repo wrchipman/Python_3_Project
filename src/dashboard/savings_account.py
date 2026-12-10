@@ -5,6 +5,8 @@ and can apply that interest to its own balance on demand.
 SavingsAccount inherits BaseAccount conformance through Account.
 """
 
+from typing import Any
+
 from dashboard.account import Account
 
 
@@ -50,7 +52,7 @@ class SavingsAccount(Account):
         self.deposit(interest_amount)
         return interest_amount
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize this savings account to a plain dictionary.
 
         Returns:
@@ -63,7 +65,7 @@ class SavingsAccount(Account):
         return data
 
     @classmethod
-    def from_dict(cls, data: dict) -> "SavingsAccount":
+    def from_dict(cls, data: dict[str, Any]) -> "SavingsAccount":
         """Construct a SavingsAccount from a dictionary.
 
         Args:
@@ -96,7 +98,8 @@ class SavingsAccount(Account):
 
     def __str__(self) -> str:
         """Return a human-readable string representation of this account."""
-        return f"{self.name} (savings): {Account.format_balance(self.balance)} | Rate: {self.interest_rate:.2%}"
+        balance = Account.format_balance(self.balance)
+        return f"{self.name} (savings): {balance} | Rate: {self.interest_rate:.2%}"
 
     def __repr__(self) -> str:
         """Return an unambiguous developer-facing representation of this account."""

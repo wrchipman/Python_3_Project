@@ -1,7 +1,7 @@
 """Abstract base class for all account types in the Personal Finance Dashboard."""
 
 from abc import ABC, abstractmethod
-from typing import Literal
+from typing import Any, Literal
 
 AccountType = Literal["checking", "savings", "credit"]
 
@@ -54,7 +54,7 @@ class BaseAccount(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize this account to a plain dictionary.
 
         Returns:
@@ -64,7 +64,7 @@ class BaseAccount(ABC):
 
     @classmethod
     @abstractmethod
-    def from_dict(cls, data: dict) -> "BaseAccount":
+    def from_dict(cls, data: dict[str, Any]) -> "BaseAccount":
         """Construct an account instance from a dictionary.
 
         Args:

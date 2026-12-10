@@ -8,30 +8,33 @@ per transaction, caching the (year, month) pair alongside it.
 """
 
 import math
+from collections.abc import Iterator
 from datetime import date, datetime
+from types import TracebackType
+from typing import Any, Literal
 
-from dashboard.decorators import logged_call
-from dashboard.transaction import Transaction
 from dashboard.account import Account
-from dashboard.credit_account import CreditAccount
-from dashboard.savings_account import SavingsAccount
 from dashboard.category import Category
-from dashboard.exceptions import DashboardError, FileLoadError, FileSaveError, AccountError
+from dashboard.credit_account import CreditAccount
+from dashboard.decorators import logged_call
+from dashboard.exceptions import AccountError, DashboardError, FileLoadError, FileSaveError
+from dashboard.logging_config import get_logger
 from dashboard.persistence import (
     load_accounts,
-    save_accounts,
     load_categories,
-    save_categories,
     load_transactions,
+    save_accounts,
+    save_categories,
     save_transactions,
 )
+from dashboard.savings_account import SavingsAccount
+from dashboard.transaction import Transaction
 from dashboard.validators import (
-    validate_amount,
-    validate_date,
     validate_account_type,
+    validate_amount,
     validate_category_name,
+    validate_date,
 )
-from dashboard.logging_config import get_logger
 
 logger = get_logger(__name__)
 
@@ -48,11 +51,11 @@ class Dashboard:
 
     def __init__(self) -> None:
         """Initialize a new Dashboard with empty in-memory collections."""
-        self._accounts: list = []
-        self._transactions: list = []
-        self._categories: list = []
+        self._accounts: list[Account] = []
+        self._transactions: list[Transaction] = []
+        self._categories: list[Category] = []
 
-    def add_account(self, account) -> None:
+    def add_account(self, account: Account) -> None:
         """Add an account to the dashboard's in-memory collection.
 
         Args:
@@ -180,6 +183,7 @@ class Dashboard:
         has_balance = input("Start with a balance? (y/n): ").strip().lower() == "y"
         balance = self._get_valid_amount("Starting balance: ") if has_balance else 0.0
 
+        account: Account
         if account_type == "credit":
             account = CreditAccount(name, balance)
         elif account_type == "savings":
@@ -301,7 +305,7 @@ class Dashboard:
         """
         return self.get_total_balance()
 
-    def get_account_names(self) -> list:
+    def get_account_names(self) -> list[str]:
         """Return a list of every account's name.
 
         Uses a list comprehension since the result is reused for
@@ -312,7 +316,7 @@ class Dashboard:
         """
         return [account.name for account in self._accounts]
 
-    def get_unique_categories(self) -> set:
+    def get_unique_categories(self) -> set[str]:
         """Return the set of distinct transaction category names.
 
         Uses a set comprehension since duplicate category names must
@@ -345,7 +349,7 @@ class Dashboard:
                 return cat.is_income()
         return False
 
-    def iter_monthly_summaries(self):
+    def iter_monthly_summaries(self) -> Iterator[dict[str, Any]]:
         """Yield one summary dictionary per calendar month present in transactions.
 
         PERFORMANCE FIX (Lesson 21), pitfall: repeated work. The
@@ -498,7 +502,7 @@ class Dashboard:
         """
         return transaction in self._transactions
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Transaction]:
         """Return an iterator over this dashboard's transactions."""
         return iter(self._transactions)
 
@@ -511,7 +515,12 @@ class Dashboard:
         self.load()
         return self
 
-    def __exit__(self, exc_type, exc_value, traceback) -> bool:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> Literal[False]:
         """Save data on clean exit; warn (without saving) on exception exit.
 
         Args:
@@ -527,5 +536,8 @@ class Dashboard:
         if exc_type is None:
             self.save()
         else:
-            print(f"WARNING: Dashboard session ended with an exception ({exc_type.__name__}): {exc_value}")
+            print(
+                "WARNING: Dashboard session ended with an exception "
+                f"({exc_type.__name__}): {exc_value}"
+            )
         return False

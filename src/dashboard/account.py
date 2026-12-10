@@ -4,8 +4,10 @@ deposit() and withdraw() now log their outcomes in addition to
 raising ValidationError/AccountError on failure.
 """
 
+from typing import Any
+
 from dashboard.base_account import AccountType, BaseAccount
-from dashboard.exceptions import ValidationError, AccountError
+from dashboard.exceptions import AccountError, ValidationError
 from dashboard.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -159,7 +161,7 @@ class Account(BaseAccount):
             f"  Balance: {Account.format_balance(self.balance)}"
         )
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize this account to a plain dictionary.
 
         Returns:
@@ -175,7 +177,7 @@ class Account(BaseAccount):
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Account":
+    def from_dict(cls, data: dict[str, Any]) -> "Account":
         """Construct an Account from a dictionary.
 
         Args:
@@ -192,7 +194,7 @@ class Account(BaseAccount):
         )
 
     @classmethod
-    def from_csv_row(cls, row: list) -> "Account":
+    def from_csv_row(cls, row: list[Any]) -> "Account":
         """Construct an Account from a positional list of values.
 
         Args:
@@ -239,7 +241,8 @@ class Account(BaseAccount):
 
     def __str__(self) -> str:
         """Return a human-readable string representation of this account."""
-        return f"{self.name} ({self.account_type}) | Balance: {Account.format_balance(self.balance)}"
+        balance = Account.format_balance(self.balance)
+        return f"{self.name} ({self.account_type}) | Balance: {balance}"
 
     def __repr__(self) -> str:
         """Return an unambiguous developer-facing representation of this account."""
@@ -310,7 +313,7 @@ class Account(BaseAccount):
             return other + self.balance
         return NotImplemented
 
-    def __iadd__(self, amount: float) -> "Account":
+    def __iadd__(self, amount: float) -> "Account":  # type: ignore[misc]  # + sums accounts, += adds money
         """Increase the balance in place using += .
 
         Args:

@@ -10,7 +10,7 @@ The real, permanent homes for this logic are:
 This file is never imported by main.py or the dashboard package.
 """
 
-from utils import log_to_list, timed, require_positive, retry, rate_limit, call_log
+from utils import call_log, log_to_list, rate_limit, require_positive, retry, timed
 
 
 @log_to_list

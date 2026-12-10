@@ -15,9 +15,9 @@ import math
 from datetime import date, datetime
 from typing import Final, get_args
 
-from dashboard.exceptions import ValidationError
 from dashboard.account import Account
 from dashboard.base_account import AccountType
+from dashboard.exceptions import ValidationError
 
 MAX_AMOUNT: Final = 1_000_000
 
@@ -87,7 +87,8 @@ def validate_account_type(raw: str) -> AccountType:
             Account.VALID_TYPES.
     """
     normalized = raw.strip().lower()
-    for account_type in get_args(AccountType):
+    account_types: tuple[AccountType, ...] = get_args(AccountType)
+    for account_type in account_types:
         if normalized == account_type:
             return account_type
     raise ValidationError(

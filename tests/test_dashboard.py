@@ -4,8 +4,8 @@ for get_net_worth (Lesson 20).
 
 import unittest
 
-from dashboard.dashboard import Dashboard
 from dashboard.account import Account
+from dashboard.dashboard import Dashboard
 
 
 class TestDashboard(unittest.TestCase):

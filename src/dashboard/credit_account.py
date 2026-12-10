@@ -11,8 +11,10 @@ withdraw() raises ValidationError/AccountError instead of returning
 False, matching the Account update in Lesson 15.
 """
 
+from typing import Any
+
 from dashboard.account import Account
-from dashboard.exceptions import ValidationError, AccountError
+from dashboard.exceptions import AccountError, ValidationError
 from dashboard.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -40,7 +42,11 @@ class CreditAccount(Account):
         Raises:
             ValueError: If credit_limit is not a positive number.
         """
-        if not isinstance(credit_limit, (int, float)) or isinstance(credit_limit, bool) or credit_limit <= 0:
+        if (
+            not isinstance(credit_limit, (int, float))
+            or isinstance(credit_limit, bool)
+            or credit_limit <= 0
+        ):
             raise ValueError(f"credit_limit must be a positive number, got {credit_limit!r}")
         self._credit_limit = float(credit_limit)
         super().__init__(name=name, account_type="credit", balance=balance)
@@ -120,7 +126,7 @@ class CreditAccount(Account):
         logger.info(f"Charged {amount} to {self.name}; new balance {self.balance}")
         return True
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize this credit account to a plain dictionary.
 
         Returns:
@@ -133,7 +139,7 @@ class CreditAccount(Account):
         return data
 
     @classmethod
-    def from_dict(cls, data: dict) -> "CreditAccount":
+    def from_dict(cls, data: dict[str, Any]) -> "CreditAccount":
         """Construct a CreditAccount from a dictionary.
 
         Args:
@@ -165,7 +171,9 @@ class CreditAccount(Account):
 
     def __str__(self) -> str:
         """Return a human-readable string representation of this account."""
-        return f"{self.name} (credit): {Account.format_balance(self.balance)} | Limit: {Account.format_balance(self.credit_limit)}"
+        balance = Account.format_balance(self.balance)
+        limit = Account.format_balance(self.credit_limit)
+        return f"{self.name} (credit): {balance} | Limit: {limit}"
 
     def __repr__(self) -> str:
         """Return an unambiguous developer-facing representation of this account."""

@@ -3,7 +3,7 @@
 import unittest
 
 from dashboard.account import Account
-from dashboard.exceptions import ValidationError, AccountError
+from dashboard.exceptions import AccountError, ValidationError
 
 
 class TestAccount(unittest.TestCase):

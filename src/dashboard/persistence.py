@@ -14,18 +14,19 @@ SavingsAccount reload with their subclass-specific fields intact.
 import csv
 import json
 import os
+from typing import Any
 
-from dashboard.exceptions import FileLoadError, FileSaveError, ValidationError
 from dashboard.account import Account
+from dashboard.category import Category
 from dashboard.credit_account import CreditAccount
+from dashboard.exceptions import FileLoadError, FileSaveError, ValidationError
+from dashboard.logging_config import get_logger
 from dashboard.savings_account import SavingsAccount
 from dashboard.transaction import Transaction
-from dashboard.category import Category
-from dashboard.logging_config import get_logger
 
 logger = get_logger(__name__)
 
-_ACCOUNT_CLASS_MAP = {
+_ACCOUNT_CLASS_MAP: dict[str, type[Account]] = {
     "Account": Account,
     "CreditAccount": CreditAccount,
     "SavingsAccount": SavingsAccount,
@@ -34,7 +35,7 @@ _ACCOUNT_CLASS_MAP = {
 TRANSACTION_FIELDS = ["amount", "date", "category", "account_name", "description"]
 
 
-def _account_from_dict(data: dict):
+def _account_from_dict(data: dict[str, Any]) -> Account:
     """Reconstruct the correct Account subclass based on its "class" key.
 
     Args:
@@ -45,11 +46,11 @@ def _account_from_dict(data: dict):
         A new instance of the class named by data["class"]. Falls
         back to plain Account if "class" is missing or unrecognized.
     """
-    account_class = _ACCOUNT_CLASS_MAP.get(data.get("class"), Account)
+    account_class = _ACCOUNT_CLASS_MAP.get(str(data.get("class")), Account)
     return account_class.from_dict(data)
 
 
-def load_accounts(filepath: str) -> list:
+def load_accounts(filepath: str) -> list[Account]:
     """Load accounts from a JSON file, dispatching on each record's class.
 
     Args:
@@ -65,7 +66,7 @@ def load_accounts(filepath: str) -> list:
     """
     logger.debug(f"Attempting to load accounts from {filepath}")
     try:
-        with open(filepath, "r", encoding="utf-8") as f:
+        with open(filepath, encoding="utf-8") as f:
             raw_data = json.load(f)
     except FileNotFoundError:
         logger.warning(f"Accounts file {filepath} not found; returning empty list")
@@ -83,7 +84,7 @@ def load_accounts(filepath: str) -> list:
         return accounts
 
 
-def save_accounts(accounts: list, filepath: str) -> None:
+def save_accounts(accounts: list[Account], filepath: str) -> None:
     """Save accounts to a JSON file.
 
     Args:
@@ -104,7 +105,7 @@ def save_accounts(accounts: list, filepath: str) -> None:
     logger.info(f"Saved {len(accounts)} accounts to {filepath}")
 
 
-def load_categories(filepath: str) -> list:
+def load_categories(filepath: str) -> list[Category]:
     """Load categories from a JSON file.
 
     Args:
@@ -120,7 +121,7 @@ def load_categories(filepath: str) -> list:
     """
     logger.debug(f"Attempting to load categories from {filepath}")
     try:
-        with open(filepath, "r", encoding="utf-8") as f:
+        with open(filepath, encoding="utf-8") as f:
             raw_data = json.load(f)
     except FileNotFoundError:
         logger.warning(f"Categories file {filepath} not found; returning empty list")
@@ -138,7 +139,7 @@ def load_categories(filepath: str) -> list:
         return categories
 
 
-def save_categories(categories: list, filepath: str) -> None:
+def save_categories(categories: list[Category], filepath: str) -> None:
     """Save categories to a JSON file.
 
     Args:
@@ -159,7 +160,7 @@ def save_categories(categories: list, filepath: str) -> None:
     logger.info(f"Saved {len(categories)} categories to {filepath}")
 
 
-def load_transactions(filepath: str) -> list:
+def load_transactions(filepath: str) -> list[Transaction]:
     """Load transactions from a CSV file.
 
     Args:
@@ -175,7 +176,7 @@ def load_transactions(filepath: str) -> list:
     """
     logger.debug(f"Attempting to load transactions from {filepath}")
     try:
-        with open(filepath, "r", encoding="utf-8", newline="") as f:
+        with open(filepath, encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
             rows = list(reader)
     except FileNotFoundError:
@@ -194,7 +195,7 @@ def load_transactions(filepath: str) -> list:
         return transactions
 
 
-def save_transactions(transactions: list, filepath: str) -> None:
+def save_transactions(transactions: list[Transaction], filepath: str) -> None:
     """Save transactions to a CSV file.
 
     Args:

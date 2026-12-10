@@ -12,8 +12,8 @@ This is the same shape the Transaction class will formalize starting
 in Lesson 10.
 """
 
+from collections.abc import Callable
 from functools import reduce
-from typing import Callable
 
 
 def make_category_filter(category: str) -> Callable[[dict], bool]:
@@ -105,12 +105,18 @@ def make_formatter(symbol: str, decimal_places: int) -> Callable[[float], str]:
 def main() -> None:
     """Run all transaction_utils.py demonstration calls (audited __main__ guard)."""
     sample_transactions = [
-        {"category": "Salary", "amount": 3000.00, "type": "Income", "description": "  monthly salary  ", "date": "2026-01-01"},
-        {"category": "Groceries", "amount": 85.40, "type": "Expense", "description": "weekly groceries", "date": "2026-01-03"},
-        {"category": "Freelance", "amount": 450.00, "type": "Income", "description": "  side project payment", "date": "2026-01-05"},
-        {"category": "Rent", "amount": 1200.00, "type": "Expense", "description": "monthly rent", "date": "2026-01-01"},
-        {"category": "groceries", "amount": 32.10, "type": "Expense", "description": "snacks and drinks  ", "date": "2026-01-08"},
-        {"category": "Utilities", "amount": 95.00, "type": "Expense", "description": "electric bill", "date": "2026-01-10"},
+        {"category": "Salary", "amount": 3000.00, "type": "Income",
+         "description": "  monthly salary  ", "date": "2026-01-01"},
+        {"category": "Groceries", "amount": 85.40, "type": "Expense",
+         "description": "weekly groceries", "date": "2026-01-03"},
+        {"category": "Freelance", "amount": 450.00, "type": "Income",
+         "description": "  side project payment", "date": "2026-01-05"},
+        {"category": "Rent", "amount": 1200.00, "type": "Expense",
+         "description": "monthly rent", "date": "2026-01-01"},
+        {"category": "groceries", "amount": 32.10, "type": "Expense",
+         "description": "snacks and drinks  ", "date": "2026-01-08"},
+        {"category": "Utilities", "amount": 95.00, "type": "Expense",
+         "description": "electric bill", "date": "2026-01-10"},
     ]
 
     grocery_filter = make_category_filter("Groceries")

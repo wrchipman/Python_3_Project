@@ -5,8 +5,8 @@ rather than a BaseAccount subclass — it is a data-centric class, not
 an account type, and does not participate in the account hierarchy.
 """
 
-from dataclasses import dataclass, field, FrozenInstanceError
-from typing import ClassVar
+from dataclasses import FrozenInstanceError, dataclass
+from typing import Any, ClassVar
 
 from dashboard.exceptions import ValidationError
 
@@ -25,7 +25,7 @@ class Category:
 
     name: str
     category_type: str
-    VALID_TYPES: ClassVar[list] = ["income", "expense"]
+    VALID_TYPES: ClassVar[list[str]] = ["income", "expense"]
 
     def __post_init__(self) -> None:
         """Validate category_type and normalize name after initialization.
@@ -42,7 +42,7 @@ class Category:
             )
         object.__setattr__(self, "name", self.name.strip().title())
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize this category to a plain dictionary.
 
         Returns:
@@ -51,7 +51,7 @@ class Category:
         return {"name": self.name, "type": self.category_type}
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Category":
+    def from_dict(cls, data: dict[str, Any]) -> "Category":
         """Construct a Category from a dictionary.
 
         Args:
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     print(c1 == c2)  # True — same normalized name and type
 
     try:
-        c1.name = "Rent"
+        c1.name = "Rent"  # type: ignore[misc]  # proves the frozen dataclass rejects it
     except FrozenInstanceError as e:
         print(f"Caught expected error: {e}")
 

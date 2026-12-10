@@ -10,8 +10,9 @@ through _validate_amount/_validate_date, which still raise ValueError.
 
 from datetime import datetime
 from functools import total_ordering
+from typing import Any
 
-from dashboard.exceptions import ValidationError, FileLoadError
+from dashboard.exceptions import FileLoadError, ValidationError
 
 
 @total_ordering
@@ -113,7 +114,7 @@ class Transaction:
         """str: An optional free-text description (read-only)."""
         return self._description
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize this transaction to a plain dictionary.
 
         Returns:
@@ -130,7 +131,7 @@ class Transaction:
             "description": self.description,
         }
 
-    def get_summary(self) -> dict:
+    def get_summary(self) -> dict[str, Any]:
         """Return a dictionary summary of this transaction.
 
         Returns:
@@ -142,7 +143,7 @@ class Transaction:
         return summary
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Transaction":
+    def from_dict(cls, data: dict[str, Any]) -> "Transaction":
         """Construct a Transaction from a dictionary, validating at the boundary.
 
         This is the reconstruction path used when loading from a
