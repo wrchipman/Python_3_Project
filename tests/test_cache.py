@@ -44,7 +44,11 @@ class TestCacheAndBackReference(unittest.TestCase):
         account = Account("a", "checking")
         account.add_transaction(linked)
         self.assertEqual(plain, linked)
-        self.assertEqual(plain.to_dict(), linked.to_dict())
+        saved = linked.to_dict()
+        self.assertNotIn("account", saved)
+        self.assertEqual(saved["account_id"], account.id)
+        for key in ("amount", "date", "category", "account_name", "description"):
+            self.assertEqual(saved[key], plain.to_dict()[key])
         self.assertIsNone(pickle.loads(pickle.dumps(linked)).account)
 
     def test_id_survives_a_round_trip(self) -> None:
