@@ -7,3 +7,4 @@ logs/
 !scripts/profile_before.txt
 !scripts/profile_after.txt
 *.egg-info/
+data/sample/
