@@ -8,8 +8,14 @@ class BaseAccount(ABC):
 
     Any class representing an account — Account, CreditAccount,
     SavingsAccount, or any future account type — must implement all
-    five methods below to be instantiable.
+    five methods below, and provide balance, to be instantiable.
     """
+
+    @property
+    @abstractmethod
+    def balance(self) -> float:
+        """float: The account's current balance."""
+        raise NotImplementedError
 
     @abstractmethod
     def deposit(self, amount: float) -> bool:

@@ -10,6 +10,7 @@ per transaction, caching the (year, month) pair alongside it.
 import math
 from datetime import date, datetime
 
+from dashboard.decorators import logged_call
 from dashboard.transaction import Transaction
 from dashboard.account import Account
 from dashboard.credit_account import CreditAccount
@@ -59,6 +60,7 @@ class Dashboard:
         """
         self._accounts.append(account)
 
+    @logged_call
     def add_transaction(self, transaction: Transaction) -> None:
         """Add a transaction to the dashboard's in-memory collection.
 

@@ -10,3 +10,9 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.optional-dependencies]
+dev = ["mypy"]
+
+[tool.mypy]
+mypy_path = "src"
