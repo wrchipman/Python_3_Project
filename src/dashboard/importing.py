@@ -13,6 +13,7 @@ from typing import Final, TypedDict
 import aiofiles
 
 from dashboard.exceptions import FileLoadError
+from dashboard.repository import TransactionRepository
 from dashboard.transaction import Transaction
 
 SIMULATED_FILE_LATENCY: Final = 0.05
@@ -127,7 +128,10 @@ async def parse_file(path: Path) -> list[Transaction]:
 
 
 async def import_statements_async(
-    file_paths: list[Path], per_file_timeout: float = 5.0
+    file_paths: list[Path],
+    repository: TransactionRepository,
+    account_id: str,
+    per_file_timeout: float = 5.0,
 ) -> tuple[list[Transaction], list[Path]]:
     """Returns (successful transactions, failed file paths).
 
@@ -160,6 +164,9 @@ async def import_statements_async(
             failed.append(path)
         else:
             transactions.extend(part)
+    for transaction in transactions:
+        transaction.account_id = account_id
+    await asyncio.to_thread(repository.add_batch, transactions)
     return transactions, failed
 
 

@@ -9,7 +9,9 @@ from dashboard.account import Account
 from dashboard.cache import AccountCache
 from dashboard.dashboard import Dashboard
 from dashboard.diagnostics import count_live_accounts
+from dashboard.errors import AccountNotFoundError
 from dashboard.transaction import Transaction
+from tests.fakes import InMemoryAccountRepository, InMemoryTransactionRepository
 
 
 class TestCacheAndBackReference(unittest.TestCase):
@@ -22,12 +24,12 @@ class TestCacheAndBackReference(unittest.TestCase):
         self.assertIsNone(cache.get(account_id))
 
     def test_get_account_uses_the_cache(self) -> None:
-        dashboard = Dashboard()
+        dashboard = Dashboard(InMemoryTransactionRepository(), InMemoryAccountRepository())
         account = Account("a", "checking")
         dashboard.add_account(account)
         self.assertIs(dashboard.get_account(account.id), account)
         self.assertIs(dashboard.get_account(account.id), account)
-        with self.assertRaises(KeyError):
+        with self.assertRaises(AccountNotFoundError):
             dashboard.get_account("missing")
 
     def test_account_is_freed_without_the_collector(self) -> None:

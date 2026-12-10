@@ -5,6 +5,7 @@ import unittest
 from dashboard.account import Account
 from dashboard.base_account import BaseAccount
 from dashboard.dashboard import Dashboard
+from tests.fakes import InMemoryAccountRepository, InMemoryTransactionRepository
 
 
 class TestRegistryAndNetWorth(unittest.TestCase):
@@ -12,7 +13,7 @@ class TestRegistryAndNetWorth(unittest.TestCase):
         self.assertEqual(sorted(BaseAccount.registry), ["checking", "credit", "savings"])
 
     def test_net_worth_is_cached_until_invalidated(self) -> None:
-        dashboard = Dashboard()
+        dashboard = Dashboard(InMemoryTransactionRepository(), InMemoryAccountRepository())
         account = Account("a", "checking", 10.0)
         dashboard.add_account(account)
         self.assertEqual(dashboard.net_worth, 10.0)

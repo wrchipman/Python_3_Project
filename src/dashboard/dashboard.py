@@ -21,6 +21,7 @@ from dashboard.cache import AccountCache
 from dashboard.category import Category
 from dashboard.credit_account import CreditAccount
 from dashboard.decorators import logged_call
+from dashboard.errors import AccountNotFoundError
 from dashboard.exceptions import AccountError, DashboardError, FileLoadError, FileSaveError
 from dashboard.logging_config import get_logger
 from dashboard.persistence import (
@@ -31,6 +32,7 @@ from dashboard.persistence import (
     save_categories,
     save_transactions,
 )
+from dashboard.repository import AccountRepository, TransactionRepository
 from dashboard.savings_account import SavingsAccount
 from dashboard.transaction import Transaction
 from dashboard.validators import (
@@ -53,8 +55,10 @@ class Dashboard:
     interactive CLI loop.
     """
 
-    def __init__(self) -> None:
-        """Initialize a new Dashboard with empty in-memory collections."""
+    def __init__(self, transactions: TransactionRepository, accounts: AccountRepository) -> None:
+        """Initialize a Dashboard with empty collections and its storage."""
+        self._transaction_repository = transactions
+        self._account_repository = accounts
         self._accounts: list[Account] = []
         self._transactions: list[Transaction] = []
         self._categories: list[Category] = []
@@ -80,33 +84,46 @@ class Dashboard:
         """Return the account with this id, from the cache when possible.
 
         Raises:
-            KeyError: If the dashboard has no account with this id.
+            AccountNotFoundError: If the repository has no account with this id.
         """
         cached = self._cache.get(account_id)
         if cached is not None:
             return cached
-        for account in self._accounts:
-            if account.id == account_id:
-                self._cache.put(account)
-                return account
-        raise KeyError(account_id)
+        account = self._account_repository.get(account_id)
+        self._cache.put(account)
+        return account
+
+    def _save_account_if_new(self, account: Account) -> None:
+        """Store the account unless the repository already has it."""
+        try:
+            self._account_repository.get(account.id)
+        except AccountNotFoundError:
+            self._account_repository.add(account)
 
     def add_account(self, account: Account) -> None:
-        """Add an account to the dashboard's in-memory collection.
+        """Add an account and store it if the repository does not know it.
 
         Args:
             account: An Account (or subclass) instance to add.
         """
         self._accounts.append(account)
+        self._save_account_if_new(account)
         self._invalidate_net_worth()
 
     @logged_call
     def add_transaction(self, transaction: Transaction) -> None:
-        """Add a transaction to the dashboard's in-memory collection.
+        """Record a transaction on its account and store it.
 
         Args:
             transaction: A Transaction instance to add.
+
+        Raises:
+            AccountError: If no account has the transaction's account_name.
         """
+        account = self._find_account(transaction.account_name)
+        account.add_transaction(transaction)
+        self._save_account_if_new(account)
+        self._transaction_repository.add(transaction)
         self._transactions.append(transaction)
         self._invalidate_net_worth()
 

@@ -6,6 +6,7 @@ import unittest
 
 from dashboard.account import Account
 from dashboard.dashboard import Dashboard
+from tests.fakes import InMemoryAccountRepository, InMemoryTransactionRepository
 
 
 class TestDashboard(unittest.TestCase):
@@ -13,7 +14,7 @@ class TestDashboard(unittest.TestCase):
 
     def setUp(self) -> None:
         """Create a Dashboard with two accounts of known balances."""
-        self.dashboard = Dashboard()
+        self.dashboard = Dashboard(InMemoryTransactionRepository(), InMemoryAccountRepository())
         self.checking = Account("Checking", "checking", 500.0)
         self.savings = Account("Savings", "savings", 300.0)
         self.dashboard.add_account(self.checking)
@@ -25,7 +26,7 @@ class TestDashboard(unittest.TestCase):
 
     def test_get_net_worth_with_no_accounts(self) -> None:
         """get_net_worth() returns 0.0 for a Dashboard with no accounts."""
-        empty_dashboard = Dashboard()
+        empty_dashboard = Dashboard(InMemoryTransactionRepository(), InMemoryAccountRepository())
         self.assertEqual(empty_dashboard.get_net_worth(), 0.0)
 
     def test_get_net_worth_updates_after_deposit(self) -> None:
