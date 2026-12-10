@@ -4,7 +4,7 @@ import csv
 import io
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from typing import Final, TypedDict
 
@@ -83,3 +83,16 @@ def import_statements_threaded(file_paths: list[Path], max_workers: int = 4) -> 
 
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         return [t for transactions in pool.map(parse_one, file_paths) for t in transactions]
+
+
+def _parse_file_worker(file_path: Path) -> list[Transaction]:
+    """Runs in a worker process - must accept/return only picklable data."""
+    return _parse_statement(_read_statement(file_path))
+
+
+def import_statements_multiprocess(
+    file_paths: list[Path], max_workers: int = 4
+) -> list[Transaction]:
+    """Parse one file per job on a process pool; results keep the file order."""
+    with ProcessPoolExecutor(max_workers=max_workers) as pool:
+        return [t for part in pool.map(_parse_file_worker, file_paths) for t in part]

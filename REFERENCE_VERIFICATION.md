@@ -147,3 +147,24 @@ Package versions are pinned in requirements.txt.
 - Locked race totals: [20000, 20000, 20000, 20000, 20000]
 - bench_threaded (5 runs, 4-core VM, with parse lock): synchronous: 3.74 s threaded: 2.62 s speedup: 1.43x ;synchronous: 3.80 s threaded: 2.65 s speedup: 1.43x ;synchronous: 3.84 s threaded: 2.69 s speedup: 1.43x ;synchronous: 3.83 s threaded: 2.69 s speedup: 1.42x ;synchronous: 3.84 s threaded: 2.65 s speedup: 1.45x ;
 - Without the parse lock: threaded ~20 s vs ~3.8 s synchronous.
+
+## lesson_11
+
+- PASS editable install
+- PASS import every module
+- PASS unittest
+- PASS CLI starts and exits
+- PASS mypy --strict src/dashboard
+- PASS ruff check src/dashboard
+- PASS L_01_99
+- PASS L_02_99
+- PASS L_03_99
+- PASS L_04_99
+- PASS L_05_99
+- PASS L_06_99
+- PASS L_07_99
+- PASS L_08_99
+- PASS L_09_99
+- PASS L_10_99
+- PASS L_11_99
+- Pickling failure reproduced: TypeError: cannot pickle '_thread.lock' object. Timings: sync 3.80 s, threaded 2.67 s, multiprocess 1.22-1.31 s. Importer also checked with the spawn start method (Windows default).
