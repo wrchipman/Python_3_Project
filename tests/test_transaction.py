@@ -26,10 +26,18 @@ class TestTransaction(unittest.TestCase):
         self.assertEqual(t.date, "2026-01-03")
 
     def test_to_dict_contains_all_required_keys(self) -> None:
-        """to_dict() returns a dictionary with all five expected keys."""
+        """to_dict() returns a dictionary with all seven expected keys."""
         t = Transaction(42.50, "2026-01-03", "Groceries", "Checking", "Snacks")
         data = t.to_dict()
-        expected_keys = {"amount", "date", "category", "account_name", "description"}
+        expected_keys = {
+            "amount",
+            "date",
+            "category",
+            "account_name",
+            "description",
+            "id",
+            "account_id",
+        }
         self.assertEqual(set(data.keys()), expected_keys)
 
     def test_from_dict_round_trip(self) -> None:

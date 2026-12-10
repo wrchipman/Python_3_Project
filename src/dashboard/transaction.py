@@ -12,6 +12,7 @@ import weakref
 from datetime import datetime
 from functools import total_ordering
 from typing import Any
+from uuid import uuid4
 
 from dashboard.base_account import BaseAccount
 from dashboard.exceptions import FileLoadError, ValidationError
@@ -48,6 +49,9 @@ class Transaction:
         category: str,
         account_name: str,
         description: str = "",
+        *,
+        id: str | None = None,
+        account_id: str | None = None,
     ) -> None:
         """Initialize a new Transaction.
 
@@ -59,6 +63,9 @@ class Transaction:
                 belongs to.
             description: An optional free-text description. Defaults
                 to an empty string.
+            id: Unique id. A new one is made when not given.
+            account_id: Id of the owning account. Set by
+                Account.add_transaction.
 
         Raises:
             ValueError: If amount is not a non-negative int or float,
@@ -70,6 +77,8 @@ class Transaction:
         self._category = category
         self._account_name = account_name
         self._description = description
+        self.id: str = id or uuid4().hex
+        self.account_id: str | None = account_id
 
     def _validate_date(self, date: str) -> None:
         """Raise ValueError if date does not match DATE_FORMAT.
@@ -112,7 +121,7 @@ class Transaction:
 
         Returns:
             A dictionary with keys "amount", "date", "category",
-            "account_name", "description". date is already stored as
+            "account_name", "description", "id", "account_id". date is stored as
             a "%Y-%m-%d" string, so no additional formatting is
             needed here.
         """
@@ -122,6 +131,8 @@ class Transaction:
             "category": self.category,
             "account_name": self.account_name,
             "description": self.description,
+            "id": self.id,
+            "account_id": self.account_id,
         }
 
     def get_summary(self) -> dict[str, Any]:
@@ -175,6 +186,8 @@ class Transaction:
             category=data["category"],
             account_name=data["account_name"],
             description=data.get("description", ""),
+            id=data.get("id") or None,
+            account_id=data.get("account_id") or None,
         )
 
     def __getstate__(self) -> dict[str, Any]:

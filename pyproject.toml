@@ -11,6 +11,9 @@ dependencies = ["aiofiles"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"dashboard.db" = ["schema.sql"]
+
 [project.optional-dependencies]
 dev = ["mypy", "ruff", "pre-commit", "types-aiofiles"]
 

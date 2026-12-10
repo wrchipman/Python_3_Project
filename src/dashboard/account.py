@@ -109,6 +109,7 @@ class Account(BaseAccount, account_type="checking"):
         """Record a transaction on this account. The balance does not change."""
         self._transactions.append(transaction)
         transaction.account = weakref.ref(self)
+        transaction.account_id = self.id
 
     def deposit(self, amount: float) -> bool:
         """Add funds to the account balance.

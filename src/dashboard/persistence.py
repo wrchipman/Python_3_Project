@@ -32,7 +32,15 @@ _ACCOUNT_CLASS_MAP: dict[str, type[Account]] = {
     "SavingsAccount": SavingsAccount,
 }
 
-TRANSACTION_FIELDS = ["amount", "date", "category", "account_name", "description"]
+TRANSACTION_FIELDS = [
+    "amount",
+    "date",
+    "category",
+    "account_name",
+    "description",
+    "id",
+    "account_id",
+]
 
 
 def _account_from_dict(data: dict[str, Any]) -> Account:

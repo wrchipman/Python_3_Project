@@ -8,3 +8,4 @@ logs/
 !scripts/profile_after.txt
 *.egg-info/
 data/sample/
+data/dashboard.db
