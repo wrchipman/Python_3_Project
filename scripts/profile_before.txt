@@ -1,0 +1,699 @@
+--- Monthly Report ---
+2024-12 | Income:   $33,978.40 | Expenses:  $118,904.38 | Net:  $-84,925.98 | Transactions: 152
+2025-01 | Income:   $48,731.29 | Expenses:  $163,436.29 | Net: $-114,705.00 | Transactions: 226
+2025-02 | Income:   $64,474.89 | Expenses:  $163,475.02 | Net:  $-99,000.13 | Transactions: 216
+2025-03 | Income:   $60,427.22 | Expenses:  $173,347.38 | Net: $-112,920.16 | Transactions: 227
+2025-04 | Income:   $45,232.54 | Expenses:  $167,668.94 | Net: $-122,436.40 | Transactions: 210
+2025-05 | Income:   $46,766.89 | Expenses:  $171,540.12 | Net: $-124,773.23 | Transactions: 207
+2025-06 | Income:   $41,293.95 | Expenses:  $153,728.59 | Net: $-112,434.64 | Transactions: 197
+2025-07 | Income:   $37,239.78 | Expenses:  $155,580.33 | Net: $-118,340.55 | Transactions: 199
+2025-08 | Income:   $44,318.91 | Expenses:  $125,108.08 | Net:  $-80,789.17 | Transactions: 199
+2025-09 | Income:   $56,009.46 | Expenses:  $154,765.13 | Net:  $-98,755.67 | Transactions: 222
+2025-10 | Income:   $51,494.96 | Expenses:  $156,422.56 | Net: $-104,927.60 | Transactions: 210
+2025-11 | Income:   $29,985.47 | Expenses:  $176,941.79 | Net: $-146,956.32 | Transactions: 203
+2025-12 | Income:   $61,557.43 | Expenses:  $132,412.56 | Net:  $-70,855.13 | Transactions: 188
+2026-01 | Income:   $50,007.00 | Expenses:  $169,584.36 | Net: $-119,577.36 | Transactions: 220
+2026-02 | Income:   $45,703.85 | Expenses:  $157,193.33 | Net: $-111,489.48 | Transactions: 198
+2026-03 | Income:   $47,363.91 | Expenses:  $156,113.69 | Net: $-108,749.78 | Transactions: 206
+2026-04 | Income:   $59,049.10 | Expenses:  $156,537.16 | Net:  $-97,488.06 | Transactions: 208
+2026-05 | Income:   $51,433.68 | Expenses:  $150,437.60 | Net:  $-99,003.92 | Transactions: 199
+2026-06 | Income:   $59,393.84 | Expenses:  $161,948.04 | Net: $-102,554.20 | Transactions: 221
+2026-07 | Income:   $58,353.37 | Expenses:  $143,282.16 | Net:  $-84,928.79 | Transactions: 211
+2026-08 | Income:   $51,150.42 | Expenses:  $143,399.40 | Net:  $-92,248.98 | Transactions: 202
+2026-09 | Income:   $67,937.99 | Expenses:  $150,880.19 | Net:  $-82,942.20 | Transactions: 205
+2026-10 | Income:   $62,788.95 | Expenses:  $133,605.17 | Net:  $-70,816.22 | Transactions: 201
+2026-11 | Income:   $41,286.93 | Expenses:  $171,475.18 | Net: $-130,188.25 | Transactions: 210
+2026-12 | Income:   $12,468.76 | Expenses:   $46,448.37 | Net:  $-33,979.61 | Transactions: 63
+         10065885 function calls (10065226 primitive calls) in 8.247 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     41/1    0.001    0.000    8.247    8.247 {built-in method builtins.exec}
+        1    0.000    0.000    8.247    8.247 profile_run.py:1(<module>)
+        1    0.000    0.000    8.203    8.203 profile_run.py:64(main)
+       52    0.001    0.000    7.977    0.153 dashboard.py:348(iter_monthly_summaries)
+   391656    0.328    0.000    7.564    0.000 {built-in method strptime}
+       50    0.363    0.007    7.510    0.150 dashboard.py:369(<listcomp>)
+   391656    0.592    0.000    7.234    0.000 _strptime.py:565(_strptime_datetime)
+   391656    3.895    0.000    6.642    0.000 _strptime.py:309(_strptime)
+        1    0.000    0.000    4.003    4.003 dashboard.py:393(display_monthly_report)
+   391658    0.200    0.000    1.515    0.000 _strptime.py:26(_getlang)
+   391658    0.290    0.000    1.315    0.000 locale.py:587(getlocale)
+   391658    0.242    0.000    0.848    0.000 locale.py:479(_parse_localename)
+   391658    0.460    0.000    0.606    0.000 locale.py:396(normalize)
+        2    0.020    0.010    0.405    0.202 dashboard.py:360(<setcomp>)
+   391763    0.273    0.000    0.273    0.000 {method 'match' of 're.Pattern' objects}
+        1    0.026    0.026    0.226    0.226 profile_run.py:29(build_dashboard)
+  1175172    0.214    0.000    0.214    0.000 {method 'get' of 'dict' objects}
+   391656    0.187    0.000    0.187    0.000 {method 'groupdict' of 're.Match' objects}
+   391658    0.178    0.000    0.178    0.000 {built-in method _locale.setlocale}
+     5000    0.007    0.000    0.135    0.000 transaction.py:31(__init__)
+789892/789782    0.135    0.000    0.135    0.000 {built-in method builtins.len}
+   783313    0.120    0.000    0.120    0.000 {method 'toordinal' of 'datetime.date' objects}
+     5000    0.004    0.000    0.118    0.000 transaction.py:75(_validate_date)
+   795378    0.103    0.000    0.103    0.000 {built-in method builtins.isinstance}
+   386656    0.082    0.000    0.082    0.000 transaction.py:96(date)
+   391768    0.080    0.000    0.080    0.000 {method '__exit__' of '_thread.lock' objects}
+   391656    0.076    0.000    0.076    0.000 {method 'end' of 're.Match' objects}
+   391662    0.070    0.000    0.070    0.000 {method 'keys' of 'dict' objects}
+   391656    0.062    0.000    0.062    0.000 {method 'weekday' of 'datetime.date' objects}
+      100    0.002    0.000    0.061    0.001 {built-in method builtins.sum}
+   391705    0.060    0.000    0.060    0.000 {method 'lower' of 'str' objects}
+        3    0.000    0.000    0.050    0.017 __init__.py:1(<module>)
+     53/4    0.000    0.000    0.046    0.011 <frozen importlib._bootstrap>:1022(_find_and_load)
+     53/4    0.000    0.000    0.046    0.011 <frozen importlib._bootstrap>:987(_find_and_load_unlocked)
+     50/4    0.000    0.000    0.045    0.011 <frozen importlib._bootstrap>:664(_load_unlocked)
+     34/4    0.000    0.000    0.045    0.011 <frozen importlib._bootstrap_external>:877(exec_module)
+     81/5    0.000    0.000    0.044    0.009 <frozen importlib._bootstrap>:233(_call_with_frames_removed)
+    20000    0.024    0.000    0.034    0.000 dashboard.py:326(_is_income_category)
+     2500    0.008    0.000    0.029    0.000 dashboard.py:376(<genexpr>)
+     7600    0.008    0.000    0.029    0.000 dashboard.py:379(<genexpr>)
+     5000    0.003    0.000    0.022    0.000 random.py:366(randint)
+        1    0.000    0.000    0.020    0.020 account.py:1(<module>)
+        1    0.000    0.000    0.019    0.019 logging_config.py:1(<module>)
+     5000    0.009    0.000    0.019    0.000 random.py:292(randrange)
+     5038    0.018    0.000    0.018    0.000 {method 'strftime' of 'datetime.date' objects}
+       34    0.000    0.000    0.017    0.001 <frozen importlib._bootstrap_external>:950(get_code)
+    10000    0.011    0.000    0.015    0.000 random.py:239(_randbelow_with_getrandbits)
+     5000    0.004    0.000    0.013    0.000 random.py:375(choice)
+       12    0.000    0.000    0.011    0.001 <frozen importlib._bootstrap_external>:942(source_to_code)
+       12    0.011    0.001    0.011    0.001 {built-in method builtins.compile}
+        1    0.000    0.000    0.011    0.011 handlers.py:1(<module>)
+     5000    0.003    0.000    0.010    0.000 transaction.py:63(_validate_amount)
+        1    0.000    0.000    0.008    0.008 dashboard.py:1(<module>)
+      126    0.000    0.000    0.007    0.000 re.py:288(_compile)
+       19    0.000    0.000    0.007    0.000 re.py:249(compile)
+       14    0.000    0.000    0.007    0.000 sre_compile.py:783(compile)
+     5000    0.004    0.000    0.007    0.000 transaction.py:186(is_valid_amount)
+        1    0.000    0.000    0.006    0.006 socket.py:1(<module>)
+      115    0.002    0.000    0.006    0.000 {built-in method builtins.__build_class__}
+       51    0.000    0.000    0.005    0.000 <frozen importlib._bootstrap>:921(_find_spec)
+        1    0.000    0.000    0.005    0.005 persistence.py:1(<module>)
+     5000    0.004    0.000    0.005    0.000 random.py:546(uniform)
+    20008    0.005    0.000    0.005    0.000 {method 'title' of 'str' objects}
+    20000    0.004    0.000    0.004    0.000 transaction.py:101(category)
+     5012    0.004    0.000    0.004    0.000 {built-in method builtins.round}
+       37    0.000    0.000    0.004    0.000 <frozen importlib._bootstrap_external>:1431(find_spec)
+       37    0.000    0.000    0.004    0.000 <frozen importlib._bootstrap_external>:1399(_get_spec)
+       14    0.000    0.000    0.004    0.000 sre_parse.py:944(parse)
+    10000    0.004    0.000    0.004    0.000 transaction.py:91(amount)
+     5000    0.003    0.000    0.004    0.000 dashboard.py:64(add_transaction)
+    41/14    0.000    0.000    0.004    0.000 sre_parse.py:436(_parse_sub)
+    58/14    0.001    0.000    0.004    0.000 sre_parse.py:494(_parse)
+        4    0.000    0.000    0.004    0.001 enum.py:536(_convert_)
+       85    0.001    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:1536(find_spec)
+    20000    0.003    0.000    0.003    0.000 category.py:65(is_income)
+       22    0.000    0.000    0.003    0.000 <frozen importlib._bootstrap_external>:670(_compile_bytecode)
+       22    0.003    0.000    0.003    0.000 {built-in method marshal.loads}
+    16977    0.003    0.000    0.003    0.000 {method 'getrandbits' of '_random.Random' objects}
+       14    0.000    0.000    0.003    0.000 sre_compile.py:622(_code)
+       50    0.000    0.000    0.002    0.000 <frozen importlib._bootstrap>:564(module_from_spec)
+    20008    0.002    0.000    0.002    0.000 {method 'strip' of 'str' objects}
+        1    0.000    0.000    0.002    0.002 pickle.py:1(<module>)
+       42    0.000    0.000    0.002    0.000 enum.py:359(__call__)
+   104/14    0.001    0.000    0.002    0.000 sre_compile.py:87(_compile)
+    15035    0.002    0.000    0.002    0.000 {built-in method _operator.index}
+        1    0.000    0.000    0.002    0.002 decoder.py:1(<module>)
+        4    0.000    0.000    0.002    0.000 enum.py:483(_create_)
+        1    0.000    0.000    0.002    0.002 _strptime.py:1(<module>)
+      3/2    0.000    0.000    0.002    0.001 {built-in method builtins.__import__}
+        1    0.000    0.000    0.002    0.002 __init__.py:445(StrFormatStyle)
+       46    0.000    0.000    0.002    0.000 <frozen importlib._bootstrap_external>:1070(get_data)
+        4    0.000    0.000    0.002    0.000 enum.py:553(<listcomp>)
+        5    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:1053(_handle_fromlist)
+        1    0.000    0.000    0.001    0.001 string.py:1(<module>)
+       50    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:492(_init_module_attrs)
+    10000    0.001    0.000    0.001    0.000 {method 'bit_length' of 'int' objects}
+        1    0.000    0.000    0.001    0.001 string.py:69(__init_subclass__)
+        4    0.000    0.000    0.001    0.000 logging_config.py:16(get_logger)
+        1    0.000    0.000    0.001    0.001 scanner.py:1(<module>)
+     6548    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}
+      455    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:126(_path_join)
+        4    0.000    0.000    0.001    0.000 enum.py:180(__new__)
+        1    0.000    0.000    0.001    0.001 category.py:1(<module>)
+        1    0.000    0.000    0.001    0.001 _strptime.py:173(__init__)
+        1    0.000    0.000    0.001    0.001 __init__.py:412(PercentStyle)
+       68    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:380(cache_from_source)
+        1    0.000    0.000    0.001    0.001 dataclasses.py:1174(wrap)
+        1    0.000    0.000    0.001    0.001 dataclasses.py:881(_process_class)
+       54    0.001    0.000    0.001    0.000 sre_compile.py:292(_optimize_charset)
+      172    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:140(_path_stat)
+        1    0.000    0.000    0.001    0.001 queue.py:1(<module>)
+     5000    0.001    0.000    0.001    0.000 {method 'random' of '_random.Random' objects}
+        1    0.000    0.000    0.001    0.001 random.py:1(<module>)
+        1    0.000    0.000    0.001    0.001 datetime.py:1(<module>)
+      175    0.001    0.000    0.001    0.000 {built-in method posix.stat}
+       46    0.001    0.000    0.001    0.000 {built-in method io.open_code}
+        1    0.000    0.000    0.001    0.001 _strptime.py:261(compile)
+       70    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:391(cached)
+       36    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:510(_get_cached)
+       53    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:169(__enter__)
+        6    0.000    0.000    0.001    0.000 dataclasses.py:412(_create_fn)
+        1    0.000    0.000    0.001    0.001 encoder.py:1(<module>)
+        1    0.000    0.000    0.001    0.001 selectors.py:1(<module>)
+      591    0.000    0.000    0.001    0.000 sre_parse.py:255(get)
+        4    0.000    0.000    0.001    0.000 _strptime.py:238(pattern)
+       69    0.000    0.000    0.001    0.000 enum.py:89(__setitem__)
+   127/37    0.000    0.000    0.001    0.000 sre_parse.py:175(getwidth)
+      455    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap_external>:128(<listcomp>)
+        4    0.000    0.000    0.001    0.000 handlers.py:124(__init__)
+        1    0.000    0.000    0.001    0.001 pickle.py:197(<listcomp>)
+        4    0.000    0.000    0.001    0.000 handlers.py:54(__init__)
+        4    0.000    0.000    0.001    0.000 __init__.py:1144(__init__)
+       14    0.000    0.000    0.001    0.000 <frozen importlib._bootstrap>:770(create_module)
+      107    0.000    0.000    0.000    0.000 re.py:187(match)
+       14    0.000    0.000    0.000    0.000 {built-in method _imp.create_builtin}
+       14    0.000    0.000    0.000    0.000 sre_compile.py:560(_compile_info)
+       23    0.000    0.000    0.000    0.000 sre_parse.py:97(closegroup)
+       55    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:179(_get_module_lock)
+      102    0.000    0.000    0.000    0.000 {built-in method __new__ of type object at 0x602c66de39a0}
+      742    0.000    0.000    0.000    0.000 sre_parse.py:234(__next)
+       12    0.000    0.000    0.000    0.000 abc.py:105(__new__)
+      552    0.000    0.000    0.000    0.000 sre_parse.py:165(__getitem__)
+       34    0.000    0.000    0.000    0.000 {method 'read' of '_io.BufferedReader' objects}
+       36    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1531(_get_spec)
+       45    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:159(_path_isfile)
+      364    0.000    0.000    0.000    0.000 {built-in method builtins.getattr}
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1174(create_module)
+        1    0.000    0.000    0.000    0.000 _strptime.py:49(__init__)
+        1    0.000    0.000    0.000    0.000 threading.py:1(<module>)
+       49    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:150(_path_is_mode_type)
+        1    0.000    0.000    0.000    0.000 csv.py:1(<module>)
+       68    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:132(_path_split)
+      406    0.000    0.000    0.000    0.000 socket.py:78(<lambda>)
+       14    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:778(exec_module)
+     1514    0.000    0.000    0.000    0.000 {method 'startswith' of 'str' objects}
+      561    0.000    0.000    0.000    0.000 {method 'join' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 credit_account.py:1(<module>)
+      409    0.000    0.000    0.000    0.000 socket.py:93(<lambda>)
+       14    0.000    0.000    0.000    0.000 {built-in method _imp.exec_builtin}
+      407    0.000    0.000    0.000    0.000 socket.py:83(<lambda>)
+       75    0.000    0.000    0.000    0.000 account.py:228(format_balance)
+      408    0.000    0.000    0.000    0.000 socket.py:88(<lambda>)
+        2    0.000    0.000    0.000    0.000 {built-in method _imp.create_dynamic}
+       36    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:721(spec_from_file_location)
+        4    0.000    0.000    0.000    0.000 __init__.py:1195(_open)
+        4    0.000    0.000    0.000    0.000 {built-in method io.open}
+      106    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1356(_path_importer_cache)
+       53    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:173(__exit__)
+        1    0.000    0.000    0.000    0.000 calendar.py:1(<module>)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:598(_frozen_get_del_attr)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:527(_init_fn)
+      481    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:244(_verbose_message)
+       51    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:746(find_spec)
+     1630    0.000    0.000    0.000    0.000 {method 'isupper' of 'str' objects}
+        4    0.000    0.000    0.000    0.000 os.py:200(makedirs)
+       12    0.000    0.000    0.000    0.000 datetime.py:461(__new__)
+       55    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:125(release)
+        1    0.000    0.000    0.000    0.000 __init__.py:328(namedtuple)
+       55    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:100(acquire)
+        1    0.000    0.000    0.000    0.000 traceback.py:1(<module>)
+        4    0.000    0.000    0.000    0.000 __init__.py:2071(getLogger)
+       97    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        4    0.000    0.000    0.000    0.000 enum.py:222(<setcomp>)
+       34    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1089(path_stats)
+        4    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1343(_path_hooks)
+        5    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1587(_fill_cache)
+        5    0.000    0.000    0.000    0.000 enum.py:980(__or__)
+      290    0.000    0.000    0.000    0.000 sre_parse.py:250(match)
+        9    0.000    0.000    0.000    0.000 __init__.py:872(__init__)
+       38    0.000    0.000    0.000    0.000 enum.py:678(__new__)
+       96    0.000    0.000    0.000    0.000 {built-in method builtins.setattr}
+       89    0.000    0.000    0.000    0.000 enum.py:470(__setattr__)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:587(_repr_fn)
+        8    0.000    0.000    0.000    0.000 __init__.py:1066(__init__)
+       22    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:585(_classify_pyc)
+      481    0.000    0.000    0.000    0.000 {built-in method builtins.hasattr}
+       34    0.000    0.000    0.000    0.000 {method '__exit__' of '_io._IOBase' objects}
+        5    0.000    0.000    0.000    0.000 {built-in method posix.listdir}
+        4    0.000    0.000    0.000    0.000 __init__.py:1315(getLogger)
+       26    0.000    0.000    0.000    0.000 {built-in method builtins.print}
+       13    0.000    0.000    0.000    0.000 sre_compile.py:435(_mk_bitmap)
+       53    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:198(cb)
+        4    0.000    0.000    0.000    0.000 {built-in method posix.mkdir}
+      978    0.000    0.000    0.000    0.000 {method 'rstrip' of 'str' objects}
+       66    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:84(_unpack_uint32)
+       53    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:71(__init__)
+        4    0.000    0.000    0.000    0.000 posixpath.py:374(abspath)
+       14    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:421(spec_from_loader)
+        1    0.000    0.000    0.000    0.000 _strptime.py:88(__calc_month)
+        3    0.000    0.000    0.000    0.000 enum.py:937(_missing_)
+        6    0.000    0.000    0.000    0.000 _strptime.py:219(__seqToRE)
+       54    0.000    0.000    0.000    0.000 sre_compile.py:265(_compile_charset)
+        1    0.000    0.000    0.000    0.000 struct.py:1(<module>)
+        3    0.000    0.000    0.000    0.000 enum.py:947(_create_pseudo_member_)
+      209    0.000    0.000    0.000    0.000 sre_parse.py:161(__len__)
+        1    0.000    0.000    0.000    0.000 os.py:44(_get_exports_list)
+      139    0.000    0.000    0.000    0.000 sre_parse.py:287(tell)
+       31    0.000    0.000    0.000    0.000 sre_parse.py:433(_uniq)
+        1    0.000    0.000    0.000    0.000 heapq.py:1(<module>)
+        1    0.000    0.000    0.000    0.000 _compat_pickle.py:1(<module>)
+       14    0.000    0.000    0.000    0.000 enum.py:986(__and__)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:623(_cmp_fn)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.eval}
+        4    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1628(path_hook_for_FileFinder)
+        3    0.000    0.000    0.000    0.000 enum.py:1026(_decompose)
+        9    0.000    0.000    0.000    0.000 __init__.py:567(__init__)
+        4    0.000    0.000    0.000    0.000 enum.py:165(__prepare__)
+       22    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:618(_validate_timestamp_pyc)
+        8    0.000    0.000    0.000    0.000 {method 'sub' of 're.Pattern' objects}
+       37    0.000    0.000    0.000    0.000 sre_compile.py:447(_simple)
+        1    0.000    0.000    0.000    0.000 traceback.py:335(StackSummary)
+      136    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:134(<genexpr>)
+       26    0.000    0.000    0.000    0.000 calendar.py:60(__getitem__)
+        1    0.000    0.000    0.000    0.000 savings_account.py:1(<module>)
+       69    0.000    0.000    0.000    0.000 enum.py:44(_is_private)
+      248    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+        1    0.000    0.000    0.000    0.000 bisect.py:1(<module>)
+        1    0.000    0.000    0.000    0.000 exceptions.py:1(<module>)
+        1    0.000    0.000    0.000    0.000 _strptime.py:80(__calc_weekday)
+        1    0.000    0.000    0.000    0.000 threading.py:1386(__init__)
+      125    0.000    0.000    0.000    0.000 sre_parse.py:173(append)
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.dir}
+      125    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:897(__exit__)
+       48    0.000    0.000    0.000    0.000 _strptime.py:234(<genexpr>)
+       12    0.000    0.000    0.000    0.000 enum.py:579(_get_mixins_)
+        9    0.000    0.000    0.000    0.000 __init__.py:902(createLock)
+       13    0.000    0.000    0.000    0.000 sre_compile.py:437(<listcomp>)
+      268    0.000    0.000    0.000    0.000 {method 'rpartition' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 transaction.py:1(<module>)
+       12    0.000    0.000    0.000    0.000 {built-in method _abc._abc_init}
+       61    0.000    0.000    0.000    0.000 enum.py:12(_is_descriptor)
+      125    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:893(__enter__)
+       23    0.000    0.000    0.000    0.000 sre_parse.py:85(opengroup)
+      106    0.000    0.000    0.000    0.000 sre_parse.py:112(__init__)
+        4    0.000    0.000    0.000    0.000 __init__.py:1366(_fixupParents)
+       40    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:180(_path_isabs)
+        1    0.000    0.000    0.000    0.000 category.py:14(Category)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:842(_hash_add)
+        4    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1494(__init__)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:637(_hash_fn)
+    17/12    0.000    0.000    0.000    0.000 sre_compile.py:485(_get_literal_prefix)
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1182(exec_module)
+       51    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:357(__init__)
+       31    0.000    0.000    0.000    0.000 sre_parse.py:356(_escape)
+       43    0.000    0.000    0.000    0.000 re.py:269(escape)
+       34    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:542(_check_name_wrapper)
+        1    0.000    0.000    0.000    0.000 _strptime.py:90(<listcomp>)
+       14    0.000    0.000    0.000    0.000 calendar.py:79(__getitem__)
+        1    0.000    0.000    0.000    0.000 typing.py:306(inner)
+       52    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:404(parent)
+        1    0.000    0.000    0.000    0.000 typing.py:401(__getitem__)
+        8    0.000    0.000    0.000    0.000 re.py:324(_subx)
+        4    0.000    0.000    0.000    0.000 enum.py:626(_find_new_)
+       21    0.000    0.000    0.000    0.000 sre_parse.py:296(_class_escape)
+        1    0.000    0.000    0.000    0.000 _strptime.py:107(__calc_date_time)
+       69    0.000    0.000    0.000    0.000 enum.py:22(_is_dunder)
+        1    0.000    0.000    0.000    0.000 typing.py:442(ClassVar)
+        4    0.000    0.000    0.000    0.000 <frozen zipimport>:64(__init__)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:722(_get_field)
+       69    0.000    0.000    0.000    0.000 enum.py:33(_is_sunder)
+        2    0.000    0.000    0.000    0.000 {built-in method _imp.exec_dynamic}
+       16    0.000    0.000    0.000    0.000 sre_parse.py:225(__init__)
+        9    0.000    0.000    0.000    0.000 __init__.py:426(validate)
+        1    0.000    0.000    0.000    0.000 _strptime.py:91(<listcomp>)
+        4    0.000    0.000    0.000    0.000 posixpath.py:335(normpath)
+        1    0.000    0.000    0.000    0.000 base_account.py:1(<module>)
+      160    0.000    0.000    0.000    0.000 {method 'find' of 'bytearray' objects}
+       12    0.000    0.000    0.000    0.000 enum.py:590(_find_data_type)
+        4    0.000    0.000    0.000    0.000 __init__.py:1448(setLevel)
+        1    0.000    0.000    0.000    0.000 random.py:119(__init__)
+       66    0.000    0.000    0.000    0.000 {built-in method from_bytes}
+      233    0.000    0.000    0.000    0.000 {built-in method _imp.acquire_lock}
+        1    0.000    0.000    0.000    0.000 dataclasses.py:227(_recursive_repr)
+        1    0.000    0.000    0.000    0.000 _strptime.py:83(<listcomp>)
+      233    0.000    0.000    0.000    0.000 {built-in method _imp.release_lock}
+        9    0.000    0.000    0.000    0.000 __init__.py:247(_register_at_fork_reinit_lock)
+        2    0.000    0.000    0.000    0.000 re.py:314(_compile_repl)
+        1    0.000    0.000    0.000    0.000 random.py:128(seed)
+       37    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:826(find_spec)
+        7    0.000    0.000    0.000    0.000 {method 'sort' of 'list' objects}
+        9    0.000    0.000    0.000    0.000 __init__.py:853(_addHandlerRef)
+      109    0.000    0.000    0.000    0.000 {built-in method _thread.allocate_lock}
+       34    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:48(_new_module)
+        1    0.000    0.000    0.000    0.000 pickle.py:1137(_Unpickler)
+       74    0.000    0.000    0.000    0.000 sre_parse.py:82(groups)
+        2    0.000    0.000    0.000    0.000 sre_parse.py:981(parse_template)
+        1    0.000    0.000    0.000    0.000 datetime.py:2185(timezone)
+        8    0.000    0.000    0.000    0.000 <string>:2(__init__)
+        4    0.000    0.000    0.000    0.000 __init__.py:1403(_clear_cache)
+        1    0.000    0.000    0.000    0.000 typing.py:1016(__init__)
+       53    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:165(__init__)
+        1    0.000    0.000    0.000    0.000 os.py:48(<listcomp>)
+        7    0.000    0.000    0.000    0.000 sre_parse.py:268(getuntil)
+       34    0.000    0.000    0.000    0.000 __init__.py:219(_acquireLock)
+       40    0.000    0.000    0.000    0.000 {method 'extend' of 'list' objects}
+        9    0.000    0.000    0.000    0.000 {method 'search' of 're.Pattern' objects}
+        1    0.000    0.000    0.000    0.000 threading.py:827(__init__)
+       80    0.000    0.000    0.000    0.000 {method 'rfind' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 {function Random.seed at 0x751d7d154c10}
+       37    0.000    0.000    0.000    0.000 types.py:176(__get__)
+       14    0.000    0.000    0.000    0.000 sre_parse.py:76(__init__)
+        1    0.000    0.000    0.000    0.000 _strptime.py:84(<listcomp>)
+       31    0.000    0.000    0.000    0.000 {built-in method fromkeys}
+      111    0.000    0.000    0.000    0.000 {built-in method _thread.get_ident}
+        5    0.000    0.000    0.000    0.000 posixpath.py:71(join)
+        8    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}
+       36    0.000    0.000    0.000    0.000 {built-in method _imp.is_builtin}
+        1    0.000    0.000    0.000    0.000 __init__.py:1231(__init__)
+       84    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}
+        5    0.000    0.000    0.000    0.000 __init__.py:1435(__init__)
+        3    0.000    0.000    0.000    0.000 datetime.py:1571(__new__)
+       14    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:254(_requires_builtin_wrapper)
+      130    0.000    0.000    0.000    0.000 {built-in method posix.fspath}
+       39    0.000    0.000    0.000    0.000 sre_parse.py:169(__setitem__)
+        8    0.000    0.000    0.000    0.000 category.py:30(__post_init__)
+        3    0.000    0.000    0.000    0.000 genericpath.py:39(isdir)
+        6    0.000    0.000    0.000    0.000 dataclasses.py:824(_set_new_attribute)
+       34    0.000    0.000    0.000    0.000 {method 'format' of 'str' objects}
+       10    0.000    0.000    0.000    0.000 sre_compile.py:516(_get_charset_prefix)
+        2    0.000    0.000    0.000    0.000 datetime.py:634(__neg__)
+       28    0.000    0.000    0.000    0.000 sre_compile.py:619(isstring)
+       14    0.000    0.000    0.000    0.000 {built-in method _sre.compile}
+       43    0.000    0.000    0.000    0.000 {method 'translate' of 'str' objects}
+       34    0.000    0.000    0.000    0.000 __init__.py:228(_releaseLock)
+        1    0.000    0.000    0.000    0.000 account.py:14(Account)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:367(field)
+        8    0.000    0.000    0.000    0.000 __init__.py:1636(addHandler)
+       58    0.000    0.000    0.000    0.000 {method 'pop' of 'dict' objects}
+       35    0.000    0.000    0.000    0.000 sre_compile.py:81(_combine_flags)
+        1    0.000    0.000    0.000    0.000 _strptime.py:152(__calc_timezone)
+        4    0.000    0.000    0.000    0.000 posixpath.py:100(split)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:286(__init__)
+      135    0.000    0.000    0.000    0.000 {built-in method builtins.ord}
+       27    0.000    0.000    0.000    0.000 __init__.py:193(_checkLevel)
+        9    0.000    0.000    0.000    0.000 typing.py:986(__setattr__)
+        2    0.000    0.000    0.000    0.000 selectors.py:584(_can_use)
+       48    0.000    0.000    0.000    0.000 {method 'endswith' of 'str' objects}
+       14    0.000    0.000    0.000    0.000 sre_parse.py:928(fix_flags)
+       10    0.000    0.000    0.000    0.000 {method 'update' of 'dict' objects}
+       34    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1040(__init__)
+       10    0.000    0.000    0.000    0.000 _weakrefset.py:86(add)
+        5    0.000    0.000    0.000    0.000 {built-in method posix.getcwd}
+       85    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:71(_relax_case)
+        1    0.000    0.000    0.000    0.000 datetime.py:1563(datetime)
+        4    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:164(_path_isdir)
+       91    0.000    0.000    0.000    0.000 {method 'get' of 'mappingproxy' objects}
+       37    0.000    0.000    0.000    0.000 {built-in method _imp.is_frozen}
+        5    0.000    0.000    0.000    0.000 datetime.py:384(_check_date_fields)
+        1    0.000    0.000    0.000    0.000 threading.py:568(set)
+        1    0.000    0.000    0.000    0.000 abc.py:110(register)
+        1    0.000    0.000    0.000    0.000 functools.py:188(total_ordering)
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:216(_lock_unlock_module)
+        1    0.000    0.000    0.000    0.000 threading.py:545(__init__)
+        2    0.000    0.000    0.000    0.000 datetime.py:1239(__new__)
+        3    0.000    0.000    0.000    0.000 {built-in method _csv.register_dialect}
+       27    0.000    0.000    0.000    0.000 sre_compile.py:477(_get_iscased)
+        1    0.000    0.000    0.000    0.000 dashboard.py:44(Dashboard)
+        1    0.000    0.000    0.000    0.000 transaction.py:17(Transaction)
+        2    0.000    0.000    0.000    0.000 sre_compile.py:440(_bytes_to_codes)
+        1    0.000    0.000    0.000    0.000 weakref.py:105(__init__)
+        1    0.000    0.000    0.000    0.000 datetime.py:762(date)
+        1    0.000    0.000    0.000    0.000 threading.py:236(__init__)
+        4    0.000    0.000    0.000    0.000 enum.py:569(_check_for_existing_members)
+        1    0.000    0.000    0.000    0.000 {built-in method _abc._abc_register}
+        1    0.000    0.000    0.000    0.000 {built-in method time.tzset}
+        2    0.000    0.000    0.000    0.000 datetime.py:792(__new__)
+       61    0.000    0.000    0.000    0.000 enum.py:559(<lambda>)
+        1    0.000    0.000    0.000    0.000 credit_account.py:21(CreditAccount)
+        1    0.000    0.000    0.000    0.000 typing.py:947(__init__)
+       11    0.000    0.000    0.000    0.000 threading.py:90(RLock)
+        4    0.000    0.000    0.000    0.000 posixpath.py:60(isabs)
+        1    0.000    0.000    0.000    0.000 pickle.py:407(_Pickler)
+        1    0.000    0.000    0.000    0.000 socket.py:214(socket)
+        1    0.000    0.000    0.000    0.000 functools.py:35(update_wrapper)
+      2/1    0.000    0.000    0.000    0.000 abc.py:121(__subclasscheck__)
+        1    0.000    0.000    0.000    0.000 threading.py:986(_set_tstate_lock)
+       42    0.000    0.000    0.000    0.000 {built-in method builtins.issubclass}
+       16    0.000    0.000    0.000    0.000 {built-in method builtins.any}
+       50    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:412(has_location)
+        1    0.000    0.000    0.000    0.000 threading.py:816(Thread)
+       61    0.000    0.000    0.000    0.000 {method 'replace' of 'str' objects}
+        4    0.000    0.000    0.000    0.000 enum.py:198(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 calendar.py:52(_localized_month)
+        4    0.000    0.000    0.000    0.000 sre_parse.py:259(getwhile)
+       30    0.000    0.000    0.000    0.000 enum.py:446(<genexpr>)
+       85    0.000    0.000    0.000    0.000 _compat_pickle.py:167(<genexpr>)
+       96    0.000    0.000    0.000    0.000 {built-in method builtins.abs}
+        1    0.000    0.000    0.000    0.000 datetime.py:1214(time)
+       34    0.000    0.000    0.000    0.000 {method 'acquire' of '_thread.RLock' objects}
+      2/1    0.000    0.000    0.000    0.000 {built-in method _abc._abc_subclasscheck}
+        1    0.000    0.000    0.000    0.000 handlers.py:738(SysLogHandler)
+       13    0.000    0.000    0.000    0.000 posixpath.py:41(_get_sep)
+        1    0.000    0.000    0.000    0.000 {built-in method today}
+        1    0.000    0.000    0.000    0.000 account.py:27(__init__)
+        1    0.000    0.000    0.000    0.000 validators.py:1(<module>)
+        8    0.000    0.000    0.000    0.000 {built-in method time.strftime}
+        4    0.000    0.000    0.000    0.000 enum.py:423(__getattr__)
+       39    0.000    0.000    0.000    0.000 {method 'setdefault' of 'dict' objects}
+        8    0.000    0.000    0.000    0.000 __init__.py:926(setLevel)
+        5    0.000    0.000    0.000    0.000 datetime.py:397(_check_time_fields)
+        1    0.000    0.000    0.000    0.000 __init__.py:863(Handler)
+        1    0.000    0.000    0.000    0.000 random.py:103(Random)
+        7    0.000    0.000    0.000    0.000 dataclasses.py:817(_set_qualname)
+       43    0.000    0.000    0.000    0.000 {built-in method _sre.unicode_iscased}
+        9    0.000    0.000    0.000    0.000 typing.py:935(_is_dunder)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:391(_fields_in_init_order)
+       14    0.000    0.000    0.000    0.000 __init__.py:786(__init__)
+       34    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1065(get_filename)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:400(_tuple_str)
+        1    0.000    0.000    0.000    0.000 _strptime.py:95(__calc_am_pm)
+        1    0.000    0.000    0.000    0.000 __init__.py:1795(LoggerAdapter)
+        1    0.000    0.000    0.000    0.000 typing.py:146(_type_check)
+       60    0.000    0.000    0.000    0.000 {built-in method builtins.divmod}
+        1    0.000    0.000    0.000    0.000 weakref.py:290(update)
+        1    0.000    0.000    0.000    0.000 queue.py:28(Queue)
+        1    0.000    0.000    0.000    0.000 decoder.py:284(__init__)
+       22    0.000    0.000    0.000    0.000 {built-in method _imp._fix_co_filename}
+        1    0.000    0.000    0.000    0.000 __init__.py:1420(Logger)
+        1    0.000    0.000    0.000    0.000 base_account.py:6(BaseAccount)
+        2    0.000    0.000    0.000    0.000 sre_parse.py:868(_parse_flags)
+        1    0.000    0.000    0.000    0.000 datetime.py:442(timedelta)
+       37    0.000    0.000    0.000    0.000 enum.py:801(value)
+       32    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1500(<genexpr>)
+       27    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}
+        9    0.000    0.000    0.000    0.000 __init__.py:419(__init__)
+        4    0.000    0.000    0.000    0.000 enum.py:82(__init__)
+       34    0.000    0.000    0.000    0.000 {built-in method builtins.chr}
+       43    0.000    0.000    0.000    0.000 _compat_pickle.py:165(<genexpr>)
+       20    0.000    0.000    0.000    0.000 dataclasses.py:424(<genexpr>)
+        1    0.000    0.000    0.000    0.000 calendar.py:71(_localized_day)
+        1    0.000    0.000    0.000    0.000 __init__.py:1784(__init__)
+        1    0.000    0.000    0.000    0.000 threading.py:389(notify_all)
+        1    0.000    0.000    0.000    0.000 functools.py:191(<setcomp>)
+       13    0.000    0.000    0.000    0.000 {method 'translate' of 'bytearray' objects}
+       34    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:874(create_module)
+       34    0.000    0.000    0.000    0.000 {method 'release' of '_thread.RLock' objects}
+        1    0.000    0.000    0.000    0.000 calendar.py:54(<listcomp>)
+        1    0.000    0.000    0.000    0.000 calendar.py:150(Calendar)
+        1    0.000    0.000    0.000    0.000 selectors.py:207(_BaseSelectorImpl)
+        1    0.000    0.000    0.000    0.000 savings_account.py:11(SavingsAccount)
+        1    0.000    0.000    0.000    0.000 selectors.py:81(BaseSelector)
+       40    0.000    0.000    0.000    0.000 {built-in method _sre.unicode_tolower}
+        1    0.000    0.000    0.000    0.000 threading.py:359(notify)
+       12    0.000    0.000    0.000    0.000 enum.py:245(<genexpr>)
+        1    0.000    0.000    0.000    0.000 {method 'close' of 'select.epoll' objects}
+        2    0.000    0.000    0.000    0.000 dataclasses.py:448(_field_init)
+        8    0.000    0.000    0.000    0.000 dashboard.py:72(add_category)
+       23    0.000    0.000    0.000    0.000 {method 'items' of 'mappingproxy' objects}
+        2    0.000    0.000    0.000    0.000 _weakrefset.py:37(__init__)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:602(<genexpr>)
+        4    0.000    0.000    0.000    0.000 codecs.py:186(__init__)
+        1    0.000    0.000    0.000    0.000 calendar.py:74(<listcomp>)
+        2    0.000    0.000    0.000    0.000 sre_compile.py:456(_generate_overlap_table)
+       16    0.000    0.000    0.000    0.000 {method 'index' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 {built-in method math.exp}
+        1    0.000    0.000    0.000    0.000 pickle.py:263(_Unframer)
+        1    0.000    0.000    0.000    0.000 handlers.py:529(SocketHandler)
+        4    0.000    0.000    0.000    0.000 {method 'split' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 handlers.py:455(WatchedFileHandler)
+        1    0.000    0.000    0.000    0.000 __init__.py:1255(__init__)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:572(<listcomp>)
+        1    0.000    0.000    0.000    0.000 __init__.py:1291(Manager)
+        7    0.000    0.000    0.000    0.000 {method 'setter' of 'property' objects}
+        1    0.000    0.000    0.000    0.000 threading.py:279(_is_owned)
+        1    0.000    0.000    0.000    0.000 sre_parse.py:990(addgroup)
+        1    0.000    0.000    0.000    0.000 calendar.py:412(HTMLCalendar)
+        1    0.000    0.000    0.000    0.000 handlers.py:1186(HTTPHandler)
+        3    0.000    0.000    0.000    0.000 {built-in method posix.register_at_fork}
+        1    0.000    0.000    0.000    0.000 threading.py:493(BoundedSemaphore)
+        1    0.000    0.000    0.000    0.000 queue.py:258(_PySimpleQueue)
+        2    0.000    0.000    0.000    0.000 {method 'acquire' of '_thread.lock' objects}
+        1    0.000    0.000    0.000    0.000 threading.py:983(_set_native_id)
+        1    0.000    0.000    0.000    0.000 threading.py:800(_maintain_shutdown_locks)
+        1    0.000    0.000    0.000    0.000 csv.py:80(DictReader)
+        1    0.000    0.000    0.000    0.000 socket.py:662(SocketIO)
+        3    0.000    0.000    0.000    0.000 sre_parse.py:289(seek)
+        1    0.000    0.000    0.000    0.000 __init__.py:1296(__init__)
+        5    0.000    0.000    0.000    0.000 __init__.py:402(<genexpr>)
+        1    0.000    0.000    0.000    0.000 encoder.py:104(__init__)
+        1    0.000    0.000    0.000    0.000 threading.py:622(Barrier)
+        1    0.000    0.000    0.000    0.000 account.py:76(balance)
+        1    0.000    0.000    0.000    0.000 traceback.py:243(FrameSummary)
+        3    0.000    0.000    0.000    0.000 enum.py:442(__iter__)
+        1    0.000    0.000    0.000    0.000 random.py:219(__init_subclass__)
+       14    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap>:795(is_package)
+        3    0.000    0.000    0.000    0.000 datetime.py:2205(_create)
+        1    0.000    0.000    0.000    0.000 __init__.py:271(LogRecord)
+        4    0.000    0.000    0.000    0.000 enum.py:451(__members__)
+        1    0.000    0.000    0.000    0.000 pickle.py:200(_Framer)
+        1    0.000    0.000    0.000    0.000 queue.py:223(PriorityQueue)
+        4    0.000    0.000    0.000    0.000 {built-in method builtins.vars}
+        3    0.000    0.000    0.000    0.000 __init__.py:1261(append)
+        1    0.000    0.000    0.000    0.000 __init__.py:522(Formatter)
+        1    0.000    0.000    0.000    0.000 traceback.py:457(TracebackException)
+       12    0.000    0.000    0.000    0.000 {method 'isidentifier' of 'str' objects}
+        1    0.000    0.000    0.000    0.000 selectors.py:291(SelectSelector)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:409(<listcomp>)
+        1    0.000    0.000    0.000    0.000 account.py:46(_validate_type)
+        2    0.000    0.000    0.000    0.000 {method 'tolist' of 'memoryview' objects}
+        5    0.000    0.000    0.000    0.000 datetime.py:51(_days_in_month)
+        1    0.000    0.000    0.000    0.000 threading.py:1405(_DummyThread)
+        1    0.000    0.000    0.000    0.000 __init__.py:1249(PlaceHolder)
+        9    0.000    0.000    0.000    0.000 abc.py:7(abstractmethod)
+        1    0.000    0.000    0.000    0.000 string.py:57(Template)
+        1    0.000    0.000    0.000    0.000 typing.py:206(_collect_type_vars)
+        1    0.000    0.000    0.000    0.000 handlers.py:1480(QueueListener)
+        3    0.000    0.000    0.000    0.000 datetime.py:46(_days_before_year)
+        1    0.000    0.000    0.000    0.000 string.py:159(Formatter)
+        1    0.000    0.000    0.000    0.000 {built-in method _thread.get_native_id}
+        1    0.000    0.000    0.000    0.000 threading.py:103(_RLock)
+        2    0.000    0.000    0.000    0.000 dataclasses.py:436(_field_assign)
+        1    0.000    0.000    0.000    0.000 decoder.py:254(JSONDecoder)
+        1    0.000    0.000    0.000    0.000 functools.py:65(wraps)
+        8    0.000    0.000    0.000    0.000 __init__.py:973(setFormatter)
+        1    0.000    0.000    0.000    0.000 threading.py:224(Condition)
+        2    0.000    0.000    0.000    0.000 dataclasses.py:508(_init_param)
+       14    0.000    0.000    0.000    0.000 {method 'clear' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 datetime.py:1183(IsoCalendarDate)
+        1    0.000    0.000    0.000    0.000 encoder.py:73(JSONEncoder)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:645(_is_classvar)
+        6    0.000    0.000    0.000    0.000 {method 'values' of 'dict' objects}
+        5    0.000    0.000    0.000    0.000 datetime.py:414(_check_tzinfo_arg)
+        1    0.000    0.000    0.000    0.000 handlers.py:119(RotatingFileHandler)
+       12    0.000    0.000    0.000    0.000 {method 'pop' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 dataclasses.py:1014(<listcomp>)
+        2    0.000    0.000    0.000    0.000 <frozen importlib._bootstrap_external>:1163(__init__)
+        8    0.000    0.000    0.000    0.000 {built-in method io.text_encoding}
+        1    0.000    0.000    0.000    0.000 threading.py:1301(_make_invoke_excepthook)
+        1    0.000    0.000    0.000    0.000 calendar.py:295(TextCalendar)
+        1    0.000    0.000    0.000    0.000 handlers.py:1079(NTEventLogHandler)
+        1    0.000    0.000    0.000    0.000 selectors.py:342(_PollLikeSelector)
+        1    0.000    0.000    0.000    0.000 calendar.py:156(__init__)
+        2    0.000    0.000    0.000    0.000 {method 'cast' of 'memoryview' objects}
+        1    0.000    0.000    0.000    0.000 handlers.py:1333(MemoryHandler)
+        1    0.000    0.000    0.000    0.000 handlers.py:45(BaseRotatingHandler)
+        1    0.000    0.000    0.000    0.000 csv.py:23(Dialect)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:547(<dictcomp>)
+        1    0.000    0.000    0.000    0.000 selectors.py:443(EpollSelector)
+        1    0.000    0.000    0.000    0.000 __init__.py:2203(NullHandler)
+        1    0.000    0.000    0.000    0.000 __init__.py:479(StringTemplateStyle)
+        1    0.000    0.000    0.000    0.000 handlers.py:202(TimedRotatingFileHandler)
+        1    0.000    0.000    0.000    0.000 selectors.py:61(_SelectorMapping)
+        3    0.000    0.000    0.000    0.000 {built-in method _stat.S_ISDIR}
+        1    0.000    0.000    0.000    0.000 dataclasses.py:1040(<listcomp>)
+        1    0.000    0.000    0.000    0.000 _strptime.py:30(LocaleTime)
+        1    0.000    0.000    0.000    0.000 handlers.py:696(DatagramHandler)
+        5    0.000    0.000    0.000    0.000 {built-in method sys.intern}
+        3    0.000    0.000    0.000    0.000 dataclasses.py:659(_is_kw_only)
+        1    0.000    0.000    0.000    0.000 __init__.py:1057(StreamHandler)
+        1    0.000    0.000    0.000    0.000 threading.py:264(__enter__)
+        1    0.000    0.000    0.000    0.000 abc.py:146(update_abstractmethods)
+        1    0.000    0.000    0.000    0.000 __init__.py:1140(FileHandler)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:591(<listcomp>)
+        4    0.000    0.000    0.000    0.000 {method 'mro' of 'type' objects}
+        1    0.000    0.000    0.000    0.000 calendar.py:560(LocaleTextCalendar)
+        1    0.000    0.000    0.000    0.000 typing.py:137(_type_convert)
+        1    0.000    0.000    0.000    0.000 handlers.py:1276(BufferingHandler)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:345(__init__)
+        1    0.000    0.000    0.000    0.000 threading.py:534(Event)
+        3    0.000    0.000    0.000    0.000 _strptime.py:210(<genexpr>)
+        1    0.000    0.000    0.000    0.000 datetime.py:1114(tzinfo)
+        1    0.000    0.000    0.000    0.000 selectors.py:434(PollSelector)
+        1    0.000    0.000    0.000    0.000 csv.py:165(Sniffer)
+        1    0.000    0.000    0.000    0.000 __init__.py:1311(disable)
+        1    0.000    0.000    0.000    0.000 __init__.py:1225(_StderrHandler)
+        1    0.000    0.000    0.000    0.000 random.py:813(SystemRandom)
+        1    0.000    0.000    0.000    0.000 account.py:216(is_valid_type)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:395(<genexpr>)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:1156(dataclass)
+        1    0.000    0.000    0.000    0.000 dashboard.py:50(__init__)
+        1    0.000    0.000    0.000    0.000 profile_run.py:44(<listcomp>)
+        1    0.000    0.000    0.000    0.000 __init__.py:702(BufferingFormatter)
+        2    0.000    0.000    0.000    0.000 calendar.py:76(__init__)
+        1    0.000    0.000    0.000    0.000 decoder.py:20(JSONDecodeError)
+        1    0.000    0.000    0.000    0.000 dashboard.py:56(add_account)
+        2    0.000    0.000    0.000    0.000 {built-in method math.log}
+        1    0.000    0.000    0.000    0.000 _strptime.py:170(TimeRE)
+        1    0.000    0.000    0.000    0.000 _strptime.py:128(<listcomp>)
+        5    0.000    0.000    0.000    0.000 {method '__contains__' of 'frozenset' objects}
+        1    0.000    0.000    0.000    0.000 csv.py:130(DictWriter)
+        1    0.000    0.000    0.000    0.000 posixpath.py:52(normcase)
+        1    0.000    0.000    0.000    0.000 threading.py:410(Semaphore)
+        3    0.000    0.000    0.000    0.000 dataclasses.py:1098(<genexpr>)
+        1    0.000    0.000    0.000    0.000 threading.py:1354(Timer)
+        1    0.000    0.000    0.000    0.000 handlers.py:999(SMTPHandler)
+        1    0.000    0.000    0.000    0.000 __init__.py:781(Filterer)
+        2    0.000    0.000    0.000    0.000 _collections_abc.py:315(__subclasshook__)
+        1    0.000    0.000    0.000    0.000 threading.py:979(_set_ident)
+        1    0.000    0.000    0.000    0.000 calendar.py:26(IllegalMonthError)
+        7    0.000    0.000    0.000    0.000 enum.py:1049(<lambda>)
+        2    0.000    0.000    0.000    0.000 dataclasses.py:653(_is_initvar)
+        2    0.000    0.000    0.000    0.000 typing.py:1022(<genexpr>)
+        1    0.000    0.000    0.000    0.000 io.py:60(__getattr__)
+        1    0.000    0.000    0.000    0.000 handlers.py:1410(QueueHandler)
+        4    0.000    0.000    0.000    0.000 {built-in method _sre.ascii_tolower}
+        1    0.000    0.000    0.000    0.000 threading.py:267(__exit__)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:1049(<listcomp>)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:843(<listcomp>)
+        1    0.000    0.000    0.000    0.000 csv.py:54(excel)
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.repr}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 queue.py:242(LifoQueue)
+        1    0.000    0.000    0.000    0.000 typing.py:380(__repr__)
+        1    0.000    0.000    0.000    0.000 <string>:1(<module>)
+        2    0.000    0.000    0.000    0.000 {method 'insert' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 dataclasses.py:1043(<listcomp>)
+        1    0.000    0.000    0.000    0.000 {built-in method atexit.register}
+        2    0.000    0.000    0.000    0.000 calendar.py:57(__init__)
+        1    0.000    0.000    0.000    0.000 csv.py:69(unix_dialect)
+        1    0.000    0.000    0.000    0.000 {built-in method time.time}
+        1    0.000    0.000    0.000    0.000 traceback.py:87(_Sentinel)
+        1    0.000    0.000    0.000    0.000 calendar.py:548(different_locale)
+        1    0.000    0.000    0.000    0.000 __init__.py:1778(RootLogger)
+        1    0.000    0.000    0.000    0.000 calendar.py:583(LocaleHTMLCalendar)
+        1    0.000    0.000    0.000    0.000 calendar.py:162(setfirstweekday)
+        1    0.000    0.000    0.000    0.000 threading.py:810(<listcomp>)
+        1    0.000    0.000    0.000    0.000 __init__.py:744(Filter)
+        1    0.000    0.000    0.000    0.000 calendar.py:33(IllegalWeekdayError)
+        1    0.000    0.000    0.000    0.000 pickle.py:73(PickleError)
+        4    0.000    0.000    0.000    0.000 {built-in method _sre.ascii_iscased}
+        1    0.000    0.000    0.000    0.000 pickle.py:97(_Stop)
+        1    0.000    0.000    0.000    0.000 queue.py:23(Full)
+        1    0.000    0.000    0.000    0.000 pickle.py:84(UnpicklingError)
+        1    0.000    0.000    0.000    0.000 exceptions.py:17(DashboardError)
+        1    0.000    0.000    0.000    0.000 exceptions.py:30(FileLoadError)
+        1    0.000    0.000    0.000    0.000 socket.py:211(_GiveupOnSendfile)
+        1    0.000    0.000    0.000    0.000 threading.py:1384(_MainThread)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:396(<genexpr>)
+        1    0.000    0.000    0.000    0.000 dataclasses.py:564(<genexpr>)
+        1    0.000    0.000    0.000    0.000 pickle.py:77(PicklingError)
+        1    0.000    0.000    0.000    0.000 threading.py:1183(daemon)
+        1    0.000    0.000    0.000    0.000 csv.py:64(excel_tab)
+        1    0.000    0.000    0.000    0.000 {method 'difference_update' of 'set' objects}
+        1    0.000    0.000    0.000    0.000 {built-in method math.sqrt}
+        2    0.000    0.000    0.000    0.000 calendar.py:55(<lambda>)
+        1    0.000    0.000    0.000    0.000 threading.py:776(BrokenBarrierError)
+        1    0.000    0.000    0.000    0.000 exceptions.py:21(ValidationError)
+        1    0.000    0.000    0.000    0.000 exceptions.py:25(AccountError)
+        1    0.000    0.000    0.000    0.000 {built-in method sys._getframe}
+        1    0.000    0.000    0.000    0.000 <string>:1(__create_fn__)
+        1    0.000    0.000    0.000    0.000 exceptions.py:34(FileSaveError)
+        1    0.000    0.000    0.000    0.000 {built-in method _thread._set_sentinel}
+        1    0.000    0.000    0.000    0.000 {method '__exit__' of '_thread.RLock' objects}
+        1    0.000    0.000    0.000    0.000 {method '__enter__' of '_thread.lock' objects}
+        1    0.000    0.000    0.000    0.000 {method '__getitem__' of 'dict' objects}
+        1    0.000    0.000    0.000    0.000 {method '__init_subclass__' of 'object' objects}
+
+
