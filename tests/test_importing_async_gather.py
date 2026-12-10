@@ -11,4 +11,6 @@ SAMPLES = sorted(Path("data/sample").glob("*.csv"))
 class TestAsyncImporter(unittest.IsolatedAsyncioTestCase):
     @unittest.skipUnless(SAMPLES, "run scripts/make_sample_data.py first")
     async def test_async_matches_sync(self) -> None:
-        self.assertEqual(await import_statements_async(SAMPLES), import_statements_sync(SAMPLES))
+        transactions, failed = await import_statements_async(SAMPLES)
+        self.assertEqual(transactions, import_statements_sync(SAMPLES))
+        self.assertEqual(failed, [])

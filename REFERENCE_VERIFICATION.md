@@ -190,3 +190,25 @@ Package versions are pinned in requirements.txt.
 - PASS L_11_99
 - PASS L_12_99
 - Timings: sync 3.8 s, threaded 2.7 s, multiprocess 1.25 s, asyncio 2.76 s.
+
+## lesson_13
+
+- PASS editable install
+- PASS import every module
+- PASS unittest
+- PASS CLI starts and exits
+- PASS mypy --strict src/dashboard
+- PASS ruff check src/dashboard
+- PASS L_01_99
+- PASS L_02_99
+- PASS L_03_99
+- PASS L_04_99
+- PASS L_05_99
+- PASS L_06_99
+- PASS L_07_99
+- PASS L_08_99
+- PASS L_09_99
+- PASS L_10_99
+- PASS L_11_99
+- PASS L_12_99
+- PASS L_13_99
