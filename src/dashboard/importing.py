@@ -3,6 +3,7 @@
 import csv
 import io
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Final, TypedDict
 
@@ -48,3 +49,28 @@ def import_statements_sync(file_paths: list[Path]) -> list[Transaction]:
     for file_path in file_paths:
         transactions.extend(_parse_statement(_read_statement(file_path)))
     return transactions
+
+
+class ImportStats:
+    """Row count shared by the worker threads of one import."""
+
+    def __init__(self) -> None:
+        self.rows_processed: int = 0
+
+    def increment(self, count: int) -> None:
+        current = self.rows_processed
+        time.sleep(0)
+        self.rows_processed = current + count
+
+
+def import_statements_threaded(file_paths: list[Path], max_workers: int = 4) -> list[Transaction]:
+    """Read and parse the files on a thread pool; results keep the file order."""
+    stats = ImportStats()
+
+    def parse_one(file_path: Path) -> list[Transaction]:
+        transactions = _parse_statement(_read_statement(file_path))
+        stats.increment(len(transactions))
+        return transactions
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        return [t for transactions in pool.map(parse_one, file_paths) for t in transactions]
