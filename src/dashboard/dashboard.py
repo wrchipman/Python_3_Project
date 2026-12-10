@@ -19,6 +19,7 @@ from dashboard.account_collection import AccountCollection
 from dashboard.base_account import BaseAccount
 from dashboard.cache import AccountCache
 from dashboard.category import Category
+from dashboard.clients.exchange_rate import ExchangeRateClient, ExchangeRateUnavailable
 from dashboard.credit_account import CreditAccount
 from dashboard.decorators import logged_call
 from dashboard.errors import AccountNotFoundError
@@ -55,8 +56,16 @@ class Dashboard:
     interactive CLI loop.
     """
 
-    def __init__(self, transactions: TransactionRepository, accounts: AccountRepository) -> None:
+    def __init__(
+        self,
+        transactions: TransactionRepository,
+        accounts: AccountRepository,
+        rate_client: ExchangeRateClient | None = None,
+        display_currency: str | None = None,
+    ) -> None:
         """Initialize a Dashboard with empty collections and its storage."""
+        self._rate_client = rate_client
+        self._display_currency = display_currency
         self._transaction_repository = transactions
         self._account_repository = accounts
         self._accounts: list[Account] = []
@@ -156,6 +165,17 @@ class Dashboard:
         save_accounts(self._accounts, ACCOUNTS_FILE)
         save_categories(self._categories, CATEGORIES_FILE)
         save_transactions(self._transactions, TRANSACTIONS_FILE)
+
+    def format_money(self, amount: float) -> str:
+        """Format a native (USD) amount, with a converted figure when possible."""
+        native = Transaction.format_amount(amount)
+        if self._rate_client is None or self._display_currency is None:
+            return native
+        try:
+            rate = self._rate_client.get_rate("USD", self._display_currency)
+        except ExchangeRateUnavailable:
+            return native
+        return f"{native} ({amount * rate:,.2f} {self._display_currency})"
 
     def _find_account(self, name: str) -> Account:
         """Find an account by name.
@@ -327,6 +347,8 @@ class Dashboard:
         print("--- Accounts ---")
         for account in self._accounts:
             print(f"  {account}")
+        if self._rate_client is not None and self._display_currency is not None:
+            print(f"  Total: {self.format_money(self.get_total_balance())}")
         print("--- Transactions ---")
         for transaction in self._transactions:
             print(f"  {transaction}")
