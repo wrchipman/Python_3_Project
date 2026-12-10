@@ -4,11 +4,12 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from dashboard.api.dependencies import get_transaction_repository, verify_api_key
 from dashboard.importing import import_statements_async
 from dashboard.repository import TransactionRepository
+from dashboard.security import sanitize_filename
 
 router = APIRouter()
 
@@ -19,10 +20,14 @@ async def trigger_import(
     files: list[UploadFile] = File(...),
     repo: TransactionRepository = Depends(get_transaction_repository),
 ) -> dict[str, Any]:
+    try:
+        names = [sanitize_filename(upload.filename or "") for upload in files]
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Unsafe file name") from exc
     with tempfile.TemporaryDirectory() as directory:
         paths: list[Path] = []
-        for upload in files:
-            path = Path(directory) / (upload.filename or "")
+        for name, upload in zip(names, files, strict=True):
+            path = Path(directory) / name
             path.write_bytes(await upload.read())
             paths.append(path)
         _, failed = await import_statements_async(paths, repo, account_id)

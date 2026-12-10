@@ -11,10 +11,11 @@ from dashboard.db.sqlalchemy_repository import (
     SqlAlchemyTransactionRepository,
 )
 from dashboard.persistence import load_accounts, load_transactions
+from dashboard.security import sanitize_filename
 
 
 def main() -> None:
-    db_path = Path("data/dashboard.db")
+    db_path = Path("data") / sanitize_filename("dashboard.db")
     db_path.parent.mkdir(exist_ok=True)
     engine = get_engine(db_path)
     Base.metadata.create_all(engine)
@@ -24,8 +25,9 @@ def main() -> None:
 
     account_repository = SqlAlchemyAccountRepository(new_session)
     transaction_repository = SqlAlchemyTransactionRepository(new_session)
-    accounts = load_accounts("data/accounts.json")
-    transactions = load_transactions("data/transactions.csv")
+    data_dir = db_path.parent
+    accounts = load_accounts(str(data_dir / sanitize_filename("accounts.json")))
+    transactions = load_transactions(str(data_dir / sanitize_filename("transactions.csv")))
 
     for account in accounts:
         account_repository.add(account)
