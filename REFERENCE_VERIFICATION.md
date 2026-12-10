@@ -333,3 +333,29 @@ Package versions are pinned in requirements.txt.
 - PASS L_16_99_mig
 - PASS L_17_99
 - Live rate check NOT run (no network to the service). All client tests use httpx.MockTransport.
+
+## lesson_18
+
+- PASS editable install
+- PASS import every module
+- PASS unittest
+- PASS CLI starts and exits
+- PASS mypy --strict src/dashboard
+- PASS ruff check src/dashboard
+- PASS L_01_99
+- PASS L_03_99
+- PASS L_04_99
+- PASS L_05_99
+- PASS L_06_99
+- PASS L_07_99
+- PASS L_08_99
+- PASS L_09_99
+- PASS L_11_99
+- PASS L_12_99
+- PASS L_14_99
+- PASS L_15_99
+- PASS L_16_99
+- PASS L_16_99_l02
+- PASS L_16_99_mig
+- PASS L_17_99
+- PASS L_18_18
