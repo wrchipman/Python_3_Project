@@ -19,3 +19,13 @@ Package versions are pinned in requirements.txt.
 - PASS CLI starts and exits
 - PASS L_01_99
 - PASS L_02_99
+
+## lesson_3
+
+- PASS editable install
+- PASS import every module
+- PASS unittest
+- PASS CLI starts and exits
+- PASS L_01_99
+- PASS L_02_99
+- PASS L_03_99

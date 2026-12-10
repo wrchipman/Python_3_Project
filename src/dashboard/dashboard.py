@@ -201,7 +201,7 @@ class Dashboard:
         name = validate_category_name(raw_name)
         category_type = input("Category type (income/expense): ").strip().lower()
 
-        category = Category(name, category_type)
+        category = Category(name=name, category_type=category_type)
         self.add_category(category)
         print(f"Added: {category.name} ({category.category_type})")
 

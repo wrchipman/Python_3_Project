@@ -4,7 +4,7 @@ deposit() and withdraw() now log their outcomes in addition to
 raising ValidationError/AccountError on failure.
 """
 
-from dashboard.base_account import BaseAccount
+from dashboard.base_account import AccountType, BaseAccount
 from dashboard.exceptions import ValidationError, AccountError
 from dashboard.logging_config import get_logger
 
@@ -24,7 +24,7 @@ class Account(BaseAccount):
     VALID_TYPES = {"checking", "savings", "credit"}
     account_count = 0
 
-    def __init__(self, name: str, account_type: str, balance: float = 0.0) -> None:
+    def __init__(self, name: str, account_type: AccountType, balance: float = 0.0) -> None:
         """Initialize a new Account.
 
         Args:
@@ -64,8 +64,8 @@ class Account(BaseAccount):
         return self._name
 
     @property
-    def account_type(self) -> str:
-        """str: The account's type (read-only)."""
+    def account_type(self) -> AccountType:
+        """AccountType: The account's type (read-only)."""
         return self._account_type
 
     @property

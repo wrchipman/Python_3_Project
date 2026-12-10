@@ -13,9 +13,13 @@ still raise plain ValueError.
 
 import math
 from datetime import date, datetime
+from typing import Final, get_args
 
 from dashboard.exceptions import ValidationError
 from dashboard.account import Account
+from dashboard.base_account import AccountType
+
+MAX_AMOUNT: Final = 1_000_000
 
 
 def validate_amount(raw: str) -> float:
@@ -39,8 +43,8 @@ def validate_amount(raw: str) -> float:
 
     if math.isnan(amount) or amount <= 0:
         raise ValidationError(f"amount must be positive, got {amount}")
-    if amount > 1_000_000:
-        raise ValidationError(f"amount cannot exceed 1,000,000, got {amount}")
+    if amount > MAX_AMOUNT:
+        raise ValidationError(f"amount cannot exceed {MAX_AMOUNT:,}, got {amount}")
     return amount
 
 
@@ -69,7 +73,7 @@ def validate_date(raw: str) -> date:
     return parsed_date
 
 
-def validate_account_type(raw: str) -> str:
+def validate_account_type(raw: str) -> AccountType:
     """Validate and normalize a raw account type string.
 
     Args:
@@ -83,11 +87,12 @@ def validate_account_type(raw: str) -> str:
             Account.VALID_TYPES.
     """
     normalized = raw.strip().lower()
-    if normalized not in Account.VALID_TYPES:
-        raise ValidationError(
-            f"account_type must be one of {sorted(Account.VALID_TYPES)}, got {raw!r}"
-        )
-    return normalized
+    for account_type in get_args(AccountType):
+        if normalized == account_type:
+            return account_type
+    raise ValidationError(
+        f"account_type must be one of {sorted(Account.VALID_TYPES)}, got {raw!r}"
+    )
 
 
 def validate_category_name(raw: str) -> str:

@@ -1,6 +1,9 @@
 """Abstract base class for all account types in the Personal Finance Dashboard."""
 
 from abc import ABC, abstractmethod
+from typing import Literal
+
+AccountType = Literal["checking", "savings", "credit"]
 
 
 class BaseAccount(ABC):

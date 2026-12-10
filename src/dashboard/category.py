@@ -11,7 +11,7 @@ from typing import ClassVar
 from dashboard.exceptions import ValidationError
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Category:
     """Represents a transaction category, such as "Groceries" or "Salary".
 
@@ -80,8 +80,8 @@ class Category:
 
 
 if __name__ == "__main__":
-    c1 = Category("groceries", "expense")
-    c2 = Category("Groceries", "expense")
+    c1 = Category(name="groceries", category_type="expense")
+    c2 = Category(name="Groceries", category_type="expense")
     print(c1 == c2)  # True — same normalized name and type
 
     try:
