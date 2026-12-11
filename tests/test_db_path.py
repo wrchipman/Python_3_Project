@@ -1,24 +1,17 @@
-"""Tests for db_path_from_env."""
+"""db_path_from_env."""
 
-import os
-import unittest
 from pathlib import Path
+
+import pytest
 
 from dashboard.db.session import db_path_from_env
 
 
-class TestDbPathFromEnv(unittest.TestCase):
-    def setUp(self) -> None:
-        self.saved = os.environ.pop("DASHBOARD_DB_PATH", None)
+def test_set(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DASHBOARD_DB_PATH", "elsewhere.db")
+    assert db_path_from_env() == Path("elsewhere.db")
 
-    def tearDown(self) -> None:
-        os.environ.pop("DASHBOARD_DB_PATH", None)
-        if self.saved is not None:
-            os.environ["DASHBOARD_DB_PATH"] = self.saved
 
-    def test_set(self) -> None:
-        os.environ["DASHBOARD_DB_PATH"] = "elsewhere.db"
-        self.assertEqual(db_path_from_env(), Path("elsewhere.db"))
-
-    def test_unset(self) -> None:
-        self.assertEqual(db_path_from_env(), Path("data/dashboard.db"))
+def test_unset(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DASHBOARD_DB_PATH", raising=False)
+    assert db_path_from_env() == Path("data/dashboard.db")

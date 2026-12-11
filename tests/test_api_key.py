@@ -1,24 +1,24 @@
-"""Tests for verify_api_key."""
+"""verify_api_key."""
 
-import unittest
-from unittest import mock
+import asyncio
 
+import pytest
 from fastapi import HTTPException
 
 from dashboard.api.dependencies import verify_api_key
 
 
-class TestVerifyApiKey(unittest.IsolatedAsyncioTestCase):
-    def setUp(self) -> None:
-        patcher = mock.patch.dict("os.environ", {"DASHBOARD_API_KEY": "test-only-value"})
-        patcher.start()
-        self.addCleanup(patcher.stop)
+@pytest.fixture(autouse=True)
+def api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DASHBOARD_API_KEY", "test-only-value")
 
-    async def test_right_key(self) -> None:
-        await verify_api_key("test-only-value")
 
-    async def test_wrong_and_non_ascii_keys(self) -> None:
-        for key in ("wrong", "clé"):
-            with self.assertRaises(HTTPException) as caught:
-                await verify_api_key(key)
-            self.assertEqual(caught.exception.status_code, 403)
+def test_right_key() -> None:
+    asyncio.run(verify_api_key("test-only-value"))
+
+
+@pytest.mark.parametrize("key", ["wrong", "clé"])
+def test_wrong_and_non_ascii_keys(key: str) -> None:
+    with pytest.raises(HTTPException) as caught:
+        asyncio.run(verify_api_key(key))
+    assert caught.value.status_code == 403

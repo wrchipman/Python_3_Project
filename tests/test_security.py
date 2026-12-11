@@ -1,18 +1,18 @@
-"""Tests for sanitize_filename."""
+"""sanitize_filename."""
 
-import unittest
+import pytest
 
 from dashboard.security import sanitize_filename
 
 
-class TestSanitizeFilename(unittest.TestCase):
-    def test_table(self) -> None:
-        accepted = ["march.csv", "statement 2026.csv", ".hidden", "a..b.csv"]
-        rejected = ["", ".", "..", "../march.csv", "/etc/passwd", "a\\b.csv", "a\0.csv"]
-        for name in accepted:
-            with self.subTest(name=name):
-                self.assertEqual(sanitize_filename(name), name)
-        for name in rejected:
-            with self.subTest(name=name):
-                with self.assertRaises(ValueError):
-                    sanitize_filename(name)
+@pytest.mark.parametrize("name", ["march.csv", "statement 2026.csv", ".hidden", "a..b.csv"])
+def test_accepts(name: str) -> None:
+    assert sanitize_filename(name) == name
+
+
+@pytest.mark.parametrize(
+    "name", ["", ".", "..", "../march.csv", "/etc/passwd", "a\\b.csv", "a\0.csv"]
+)
+def test_rejects(name: str) -> None:
+    with pytest.raises(ValueError):
+        sanitize_filename(name)

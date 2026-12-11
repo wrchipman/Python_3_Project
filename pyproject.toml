@@ -20,7 +20,7 @@ dev = ["mypy", "ruff", "pre-commit", "types-aiofiles", "pip-audit", "pytest", "p
 [tool.mypy]
 mypy_path = "src"
 strict = true
-files = ["src/dashboard"]
+files = ["src/dashboard", "tests"]
 
 [tool.ruff]
 line-length = 100
