@@ -1,0 +1,29 @@
+name: Dashboard checks
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: setup-python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install
+        run: pip install -e ".[dev]"
+      - name: tests
+        run: pytest
+      - name: type check
+        run: mypy --strict src tests
+      - name: lint
+        run: ruff check .
