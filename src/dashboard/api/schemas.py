@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from dashboard.base_account import BaseAccount
 from dashboard.transaction import Transaction
@@ -17,7 +17,7 @@ class TransactionOut(BaseModel):
 
 
 class TransactionCreate(BaseModel):
-    amount: float
+    amount: float = Field(ge=0)
     category: str
     date: date
 
