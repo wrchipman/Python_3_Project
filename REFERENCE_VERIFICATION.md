@@ -624,3 +624,5 @@ install, a duplicate upload.
 Release checks are in docs/RELEASE_CHECKLIST.md. The README steps were followed from a
 fresh clone (pip install, serve, create an account, import, net-worth, /docs, main.py).
 The Docker steps in the README were not run.
+
+After lesson 26: TransactionCreate rejects negative amounts (422). Fixed from lesson_19 on.
