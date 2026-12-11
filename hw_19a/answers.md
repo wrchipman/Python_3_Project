@@ -4,6 +4,4 @@
 | `NoteIn.id` | The client picks the id, so a POST silently replaces someone else's note. | Remove `id`; the server assigns it. |
 | Path typed into `get_notes` | Tests and deployments cannot point the service at another database. | Read `NOTE_DB`, keep the old path as the default. |
 | `remove_note` has no key check | Anyone can delete any note. | Add `dependencies=[Depends(check_key)]`. |
-
-The `""` default in `check_key` is a fifth problem: with `NOTE_KEY` unset, an empty
-`X-Note-Key` header is accepted. The exercise says there are four.
+| `""` default in `check_key` | With `NOTE_KEY` unset, an empty `X-Note-Key` header is accepted. | Refuse when the key is unset or empty. |

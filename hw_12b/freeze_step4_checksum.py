@@ -19,7 +19,7 @@ async def checksum(n: int) -> int:
 
 async def main() -> None:
     lamp = asyncio.create_task(blink())
-    print("checksum", await checksum(3_000_000), "done at", round(time.perf_counter() - START, 1))
+    print("checksum", await checksum(30_000_000), "done at", round(time.perf_counter() - START, 1))
     readings = await asyncio.gather(
         read_meter("a1"), read_meter("b22"), read_meter("c333")
     )
