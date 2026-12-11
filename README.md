@@ -1,124 +1,99 @@
 # Personal Finance Dashboard
 
-## Description
+Track checking, savings and credit accounts and their transactions. Statements are
+imported concurrently into a SQLite database, which you can query from the command
+line or through a typed web API.
 
-Personal Finance Dashboard is a command-line application for tracking
-bank accounts, recording transactions, and generating monthly income
-and expense reports. It's built for individuals who want a simple,
-local, no-account-required way to see where their money is going
-without handing financial data to a third-party service. The
-application solves the problem of scattered, unreconciled personal
-finance tracking by giving you a single place to log transactions
-against real account types — checking, savings, and credit — and
-see accurate monthly summaries generated from that data.
+## Install
+
+Needs Python 3.11 or newer. From a clone of the repository:
+
+```bash
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -e .                # add ".[dev]" instead of "." for the test tools
+```
+
+### Docker
+
+```bash
+docker build -t dashboard .
+docker run -d --name dashboard -p 8000:8000 \
+  -v dashboard-data:/data \
+  -e DASHBOARD_DB_PATH=/data/dashboard.db \
+  -e DASHBOARD_API_KEY="choose-your-own" \
+  dashboard
+```
+
+The database lives on the `dashboard-data` volume, so it outlives the container.
+
+## Configuration
+
+| Variable | Meaning |
+| --- | --- |
+| `DASHBOARD_DB_PATH` | Database file. Default `data/dashboard.db`. |
+| `DASHBOARD_API_KEY` | Required for routes that write; sent in the `X-API-Key` header. |
+
+## Command line
+
+Start the server first: it creates the database tables.
+
+```bash
+export DASHBOARD_API_KEY="choose-your-own"   # PowerShell: $env:DASHBOARD_API_KEY="..."
+dashboard serve
+```
+
+No command or route creates an account. In a second terminal, create one and print
+its id (in a container, put `docker exec dashboard` in front):
+
+```bash
+python -c "from dashboard.account import Account; from dashboard.api.dependencies import get_account_repository as r; a = Account('Checking', 'checking', 100.0); r().add(a); print(a.id)"
+```
+
+Then, with that id:
+
+```bash
+dashboard import january.csv february.csv --account-id <id>
+dashboard net-worth <id>
+```
+
+A statement is a CSV file with the header
+`date,amount,category,account_name,description` and dates as `YYYY-MM-DD`.
+`net-worth` shows the stored balances: later deposits and withdrawals are not saved to
+the database. `python main.py` still runs the interactive menu.
+
+## API
+
+With the server running, the interactive documentation is at
+<http://127.0.0.1:8000/docs>.
 
 ## Architecture
 
-The application is built around four core domain classes:
+Layers, each depending only on the ones under it:
 
-- **`Account`** — the base class for a financial account (name, type,
-  balance), with `CreditAccount` and `SavingsAccount` as specialized
-  subclasses (credit accounts permit a negative balance up to a
-  credit limit; savings accounts accrue interest).
-- **`Transaction`** — an immutable record of a single monetary
-  movement: amount, date, category, the account it belongs to, and
-  an optional description.
-- **`Category`** — an immutable, hashable classification (e.g.
-  "Groceries", "Salary") tagged as income or expense.
-- **`Dashboard`** — the controller that owns all three collections,
-  drives the interactive CLI menu, and coordinates loading/saving.
+1. **Front ends** - `dashboard.cli`, `dashboard.api`, `main.py`.
+2. **Application** - `Dashboard` and the import pipeline (`dashboard.importing`).
+3. **Repository pattern** - `TransactionRepository` and `AccountRepository` are
+   protocols in `dashboard.repository`. Callers depend on the protocols, so tests
+   swap in in-memory versions.
+4. **Persistence** - `dashboard.db`: SQLAlchemy models, mapping and the repository
+   implementations. Alembic holds the schema migrations.
 
-Data persists to disk as `data/accounts.json`, `data/categories.json`,
-and `data/transactions.csv`. All custom errors inherit from a single
-`DashboardError` base class (`ValidationError`, `AccountError`,
-`FileLoadError`, `FileSaveError`), so the CLI loop can catch failures
-broadly without crashing.
+The domain classes (`Account`, `SavingsAccount`, `CreditAccount`, `Transaction`,
+`Category`) know nothing about the database. `dashboard.clients` fetches exchange
+rates and degrades to the native amount when the service is unreachable.
 
-## Setup
+## Development
 
-1. Clone the repository:
+```bash
+pip install -e ".[dev]"
+pytest
+mypy --strict src tests
+ruff check .
+```
 
-git clone https://github.com/<your-username>/personal-finance-dashboard.git
-cd personal-finance-dashboard
+## More
 
-2. Create and activate a virtual environment:
-
-python -m venv venv
-source venv/bin/activate # on Windows: venv\Scripts\activate
-
-3. Install dependencies:
-
-pip install -r requirements.txt
-
-4. Run the application:
-
-python main.py
-
-## Usage
-
-On launch, the Dashboard presents a menu:
-Add Account
-Deposit
-Withdraw
-Add Transaction
-Add Category
-View Summary
-Monthly Report
-Exit
-
-Start by adding at least one account and a few categories (e.g.
-"Salary" as income, "Groceries" and "Rent" as expense), then log
-transactions against them. Use **Monthly Report** to see income,
-expenses, and net totals broken down by calendar month. Data is
-saved automatically when you choose **Exit**, and reloaded
-automatically the next time you launch the app.
-
-## Project Structure
-
-personal-finance-dashboard/
-├── main.py Entry point; launches Dashboard.run()
-├── requirements.txt Pinned direct/transitive dependencies
-├── utils.py Standalone function/decorator practice module (not used by the app)
-├── transaction_utils.py Standalone higher-order-function practice module (not used by the app)
-├── dashboard_functions.py Standalone decorator-stacking practice module (not used by the app)
-├── dashboard/
-│ ├── init.py Package public interface and exports
-│ ├── exceptions.py DashboardError hierarchy (ValidationError, AccountError, FileLoadError, FileSaveError)
-│ ├── base_account.py BaseAccount(ABC) — the required interface for all account types
-│ ├── account.py Account — base account class
-│ ├── credit_account.py CreditAccount — permits negative balance up to a credit limit
-│ ├── savings_account.py SavingsAccount — accrues interest
-│ ├── transaction.py Transaction — immutable transaction record
-│ ├── category.py Category — frozen dataclass for income/expense classification
-│ ├── validators.py Boundary validators for CLI input and file loading
-│ ├── persistence.py CSV/JSON load/save functions
-│ ├── logging_config.py get_logger() factory (rotating file + console handlers)
-│ └── dashboard.py Dashboard — controller class and CLI loop
-├── tests/
-│ ├── init.py
-│ ├── test_account.py
-│ ├── test_credit_account.py
-│ ├── test_transaction.py
-│ ├── test_category.py
-│ └── test_dashboard.py
-├── scripts/ Dev tools (profiling, benchmarks) — not part of the shipped app
-│ ├── profile_before.txt
-│ └── profile_after.txt
-└── data/ Created at runtime; holds accounts.json, categories.json, transactions.csv
-
-## License / Intended Use
-
-This project was built as a portfolio and coursework project for
-educational purposes. Feel free to fork, adapt, or extend it for
-your own learning.
-Merge Instructions (no code changes — process only)
-git checkout feature/final-assembly
-git add scripts/assembly_log.txt scripts/refactor_log.txt README.md
-git commit -m "docs: add assembly log, refactor log, and README"
-git push origin feature/final-assembly
-
-Open a pull request on GitHub from feature/final-assembly into main. Suggested PR description:
-
-This PR contains the final assembly and polish pass for the Personal Finance Dashboard. It includes the full verification sequence (py_compile, unit tests, flake8) documented in scripts/assembly_log.txt, a code review pass across the dashboard/ package documented in scripts/refactor_log.txt, and a complete project README covering description, architecture, setup, usage, structure, and license. All 21 unit tests pass and flake8 reports zero errors on both dashboard/ and tests/. This closes out the 22-lesson build of the Personal Finance Dashboard.
-
-After merging, verify on GitHub that main shows the rendered README, the full dashboard/ package, tests/, and scripts/profile_before.txt/profile_after.txt.
+- [Security audit](docs/SECURITY_AUDIT.md)
+- [Performance notes](docs/PERFORMANCE_NOTES.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)
