@@ -1,0 +1,4 @@
+$ python depends_check.py
+# Python 3.11.18
+TypeError <__main__.NoteStore object at 0x7f17f3e56ad0> is not a callable object
+[exit code 0]

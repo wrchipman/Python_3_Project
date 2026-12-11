@@ -1,0 +1,9 @@
+$ mypy a3_original.py
+# Python 3.11.18
+a3_original.py:22: note: Revealed type is "int"
+a3_original.py:23: note: Revealed type is "list[int]"
+a3_original.py:24: note: Revealed type is "list[str]"
+a3_original.py:25: note: Revealed type is "object"
+a3_original.py:26: error: Argument 2 to "run_all" has incompatible type "Callable[[str], str]"; expected "Callable[[int], str]"  [arg-type]
+Found 1 error in 1 file (checked 1 source file)
+[exit code 1]

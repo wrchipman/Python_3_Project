@@ -1,0 +1,6 @@
+$ python recipes.py
+# Python 3.11.18
+True
+RecipeNotFoundError: nope
+[Recipe(recipe_id='r1', title='Soup')]
+[exit code 0]

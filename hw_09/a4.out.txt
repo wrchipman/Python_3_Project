@@ -1,0 +1,7 @@
+$ python lock_watch.py
+# Python 3.11.18
+countdown twice in a row: 0.82 s
+countdown in two threads: 0.79 s
+nap twice in a row: 2.00 s
+nap in two threads: 1.00 s
+[exit code 0]

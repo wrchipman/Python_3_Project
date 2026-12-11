@@ -1,0 +1,5 @@
+$ mypy --follow-imports=silent logged_check.py
+# Python 3.11.18
+logged_check.py:3: note: Revealed type is "def (width: int, height: int) -> int"
+Success: no issues found in 1 source file
+[exit code 0]

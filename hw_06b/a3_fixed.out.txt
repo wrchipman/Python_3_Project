@@ -1,0 +1,4 @@
+$ python registry_fixed.py
+# Python 3.11.18
+['csv', 'json']
+[exit code 0]

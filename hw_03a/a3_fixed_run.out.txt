@@ -1,0 +1,4 @@
+$ python invites_fixed.py
+# Python 3.11.18
+['Ana: none', 'Ben: vegan', 'Cy: none']
+[exit code 0]

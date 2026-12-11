@@ -1,0 +1,1 @@
+[["GET","/classes/5"],["GET","/classes/5?spots=2&waitlist=true"],["GET","/classes/5?spots=two"],["GET","/classes/today"],["GET","/classes/5?day=2025-03-01"]]

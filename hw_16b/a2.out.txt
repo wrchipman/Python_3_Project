@@ -1,0 +1,6 @@
+$ python migrate_books.py
+# Python 3.11.18
+run 1: [] [2, 1, 2]
+run 2: [] [2, 1, 2]
+pre-loaded: ['b1'] [1, 1, 2]
+[exit code 0]

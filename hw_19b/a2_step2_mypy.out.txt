@@ -1,0 +1,5 @@
+$ mypy --strict seats_step2.py
+# Python 3.11.18
+seats_step2.py:36: error: Argument 2 to "add_exception_handler" of "Starlette" has incompatible type "Callable[[Request[State], SeatTakenError], Coroutine[Any, Any, JSONResponse]]"; expected "Callable[[Request[State], Exception], Response | Awaitable[Response]] | Callable[[WebSocket[State], Exception], Awaitable[None]]"  [arg-type]
+Found 1 error in 1 file (checked 1 source file)
+[exit code 1]

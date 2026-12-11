@@ -1,0 +1,11 @@
+$ python pots_predicted.py
+# Python 3.11.18
+None
+None
+1
+15
+25
+None
+None
+None
+[exit code 0]

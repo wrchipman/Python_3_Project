@@ -1,0 +1,25 @@
+name: Kennel checks
+
+on:
+  push:
+    branches: [main]
+  # Was missing: pull requests were never checked.
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      # Was missing: without a checkout there is no code on the runner.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          # Unquoted 3.10 loads as the number 3.1.
+          python-version: "3.10"
+      # One step did everything, so a failure did not say which part broke.
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Test
+        run: pytest -q
+      - name: Lint
+        run: ruff check .

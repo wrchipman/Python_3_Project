@@ -1,0 +1,6 @@
+a2_run :: python describe.py
+a2_mypy :: mypy --strict describe.py
+a3_original :: mypy --strict logged_original.py
+a3_mypy :: mypy --strict logged.py
+a3_reveal :: mypy --follow-imports=silent logged_check.py
+a3_run :: python logged_run.py

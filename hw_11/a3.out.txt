@@ -1,0 +1,5 @@
+$ python print_room.py
+# Python 3.11.18
+[('alpha', 8), ('beta', 10), ('gamma', 6)]
+[0, 0, 0]
+[exit code 0]

@@ -1,0 +1,38 @@
+{
+  "books": [
+    {
+      "id": "b1",
+      "title": "One"
+    },
+    {
+      "id": "b2",
+      "title": "Two"
+    },
+    {
+      "id": "b3",
+      "title": "Three"
+    }
+  ],
+  "reviews": [
+    {
+      "book_id": "b1",
+      "stars": 5
+    },
+    {
+      "book_id": "b1",
+      "stars": 4
+    },
+    {
+      "book_id": "b2",
+      "stars": 3
+    },
+    {
+      "book_id": "b3",
+      "stars": 2
+    },
+    {
+      "book_id": "b3",
+      "stars": 1
+    }
+  ]
+}

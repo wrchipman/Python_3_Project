@@ -1,0 +1,5 @@
+a2_original_fails :: RENTALS=rentals_original python -m unittest test_rentals
+a2_fixed_passes :: python -m unittest -v test_rentals
+a3 :: python log_counts.py
+a4_test :: python -m unittest -v test_recipe_box
+a4_mypy :: mypy --strict recipe_box.py test_recipe_box.py

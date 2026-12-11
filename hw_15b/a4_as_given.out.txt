@@ -1,0 +1,5 @@
+$ python ski_cascade_as_given.py
+# Python 3.11.18
+IntegrityError
+['Bowl', 'Glade', 'Glade', 'Meadow', 'Ridge']
+[exit code 0]

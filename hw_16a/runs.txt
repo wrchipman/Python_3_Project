@@ -1,0 +1,4 @@
+a2_run :: python recipes.py
+a2_mypy :: mypy --strict recipes.py
+a3_test :: python -m unittest -v test_bookmarks
+a3_mypy :: mypy --strict bookmarks.py test_bookmarks.py

@@ -1,0 +1,10 @@
+$ python fares.py
+# Python 3.11.18
+fare(1, False)         hits=0 misses=1 currsize=1
+fare(2, False)         hits=0 misses=2 currsize=2
+fare(1, False)         hits=1 misses=2 currsize=2
+fare(1, peak=False)    hits=1 misses=3 currsize=3
+fare(3, True)          hits=1 misses=4 currsize=3
+fare(4, True)          hits=1 misses=5 currsize=3
+fare(2, False)         hits=1 misses=6 currsize=3
+[exit code 0]

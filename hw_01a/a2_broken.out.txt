@@ -1,0 +1,4 @@
+$ python a2_read_pyproject.py a2_broken.toml
+# Python 3.11.18
+cannot parse a2_broken.toml: Illegal character '\n' (at line 2, column 19)
+[exit code 1]

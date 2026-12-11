@@ -1,0 +1,7 @@
+a2_step0 :: python -c "import seats_original" 2>&1 | tail -1
+a2_step1 :: python -c "import seats_step1" 2>&1 | tail -1
+a2_step2_mypy :: mypy --strict seats_step2.py
+a2_fixed_mypy :: mypy --strict seats.py
+a2_fixed :: python ../serve.py seats a2_requests.json
+a3_server :: python ../serve.py benches a3_requests.json
+a3_testclient :: python bench_test.py

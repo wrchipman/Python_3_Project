@@ -1,0 +1,16 @@
+$ pytest -q -p no:randomly -p no:cacheprovider greenhouse_original.py
+# Python 3.11.18
+..E                                                                      [100%]
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_starts_empty ______________________
+file <repo>/hw_21a/greenhouse_original.py, line 31
+  def test_starts_empty(greenhous: Greenhouse) -> None:
+E       fixture 'greenhous' not found
+>       available fixtures: _asyncio_loop_factory, _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, greenhouse, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+<repo>/hw_21a/greenhouse_original.py:31
+=========================== short test summary info ============================
+ERROR greenhouse_original.py::test_starts_empty
+2 passed, 1 error in 0.09s
+[exit code 1]

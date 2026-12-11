@@ -1,0 +1,5 @@
+$ python lookup_rates.py
+# Python 3.11.18
+({'USD': 1.0, 'EUR': 0.92, 'GBP': 0.79}, ['ZZZ'])
+True 0.40 s
+[exit code 0]

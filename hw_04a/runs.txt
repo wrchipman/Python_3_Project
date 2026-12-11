@@ -1,0 +1,4 @@
+a2_original :: mypy --strict tides_original.py
+a2_fixed :: mypy --strict tides.py
+a3_mypy :: mypy --strict limits.py
+run :: python check.py

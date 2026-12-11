@@ -1,0 +1,8 @@
+$ python -u predict.py
+# Python 3.11.18
+/tmp/x.txt
+True
+/data/x.txt
+a; echo b
+SELECT 1 FROM t WHERE n = 'x' OR 1=1 --'
+[exit code 0]

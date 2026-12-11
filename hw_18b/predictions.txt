@@ -1,0 +1,6 @@
+1. 200 id, title, minutes only (response_model drops seats_left and projector_notes)
+2. 404 No such show
+3. 200 ["Night Train"]
+4. 422 query, max_minutes: below the minimum of 60
+5. 422 query, max_minutes: not an integer
+6. 200 [] : the title matches but 98 minutes is over 90

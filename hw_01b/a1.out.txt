@@ -1,0 +1,10 @@
+$ python a1_pantry_commands.py
+# Python 3.11.18
+'stock bread 3' -> ('stock', 'bread', 3)
+'use bread' -> ('use', 'bread')
+'list' -> ('list',)
+'report' -> ('report', [])
+'report bread jam' -> ('report', ['bread', 'jam'])
+'stock bread many' -> ValueError: bad count: many
+'sell bread' -> ValueError: unknown command: sell bread
+[exit code 0]

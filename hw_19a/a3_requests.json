@@ -1,0 +1,7 @@
+[["GET","/plants/2"],
+ ["GET","/plants?limit=abc"],
+ ["POST","/plants",{"X-Swap-Key":"fern"},{"name":"Aloe","size":3}],
+ ["POST","/plants",{"X-Swap-Key":"moss"},{"name":"Aloe","size":3}],
+ ["POST","/plants",null,{"name":"Aloe","size":3}],
+ ["POST","/plants",{"X-Swap-Key":"fern"},{"name":"Aloe"}],
+ ["POST","/plants",{"X-Swap-Key":"fern"},{"name":"Aloe","size":3,"id":99}]]

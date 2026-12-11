@@ -1,0 +1,3 @@
+a2 :: python thermometer.py
+a3 :: python fares.py
+a4 :: python reading_list.py

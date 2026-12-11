@@ -1,0 +1,6 @@
+a2_original :: python cafe_original.py
+a2_fixed :: python -W error cafe_fixed.py
+a3_run :: python ski_queries.py
+a3_mypy :: mypy ski_queries.py
+a4_as_given :: python ski_cascade_as_given.py
+a4_changed :: python ski_cascade.py

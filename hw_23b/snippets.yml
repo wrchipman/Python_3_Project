@@ -1,0 +1,18 @@
+# snippet 1
+retries: "3"
+
+# snippet 2
+versions: [3.9, 3.10]
+
+# snippet 3
+flags:
+  - fast
+  - quiet
+
+# snippet 4
+owner:
+  name: Ana
+  team: docs
+
+# snippet 5
+debug: false

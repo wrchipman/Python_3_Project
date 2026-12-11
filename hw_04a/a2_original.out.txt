@@ -1,0 +1,8 @@
+$ mypy --strict tides_original.py
+# Python 3.11.18
+tides_original.py:5: error: Function is missing a type annotation  [no-untyped-def]
+tides_original.py:9: error: Function is missing a return type annotation  [no-untyped-def]
+tides_original.py:13: error: Returning Any from function declared to return "float"  [no-any-return]
+tides_original.py:17: error: Returning Any from function declared to return "float"  [no-any-return]
+Found 4 errors in 1 file (checked 1 source file)
+[exit code 1]

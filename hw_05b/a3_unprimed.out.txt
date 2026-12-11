@@ -1,0 +1,7 @@
+$ python unprimed.py
+# Python 3.11.18
+Traceback (most recent call last):
+  File "<repo>/hw_05b/unprimed.py", line 3, in <module>
+    high_scores(2).send(50)
+TypeError: can't send non-None value to a just-started generator
+[exit code 1]

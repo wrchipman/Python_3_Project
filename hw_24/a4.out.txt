@@ -1,0 +1,12 @@
+$ python hit_rate.py
+# Python 3.11.18
+0.3333
+size  uniform  popular
+   1    0.012    0.063
+   2    0.020    0.112
+   5    0.050    0.227
+  10    0.104    0.354
+  20    0.198    0.504
+  50    0.484    0.759
+ValueError: max_entries must be at least 1
+[exit code 0]

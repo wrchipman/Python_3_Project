@@ -1,0 +1,5 @@
+1. TypeError - compare_digest only takes ASCII str (encode to bytes first).
+2. ValueError - literal_eval accepts literals, and 3 + 4 is an operation.
+3. None - get returns None for a missing variable.
+4. 43 - 32 random bytes in URL-safe base64 without padding.
+5. 4

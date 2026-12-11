@@ -1,0 +1,3 @@
+a2_depends :: python depends_check.py
+a2_fixed :: NOTE_KEY=fern python ../serve.py notes a2_requests.json
+a3 :: env -u PLANT_DB SWAP_KEY=fern python ../serve.py plants a3_requests.json

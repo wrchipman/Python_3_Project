@@ -1,0 +1,9 @@
+$ python predict_queries.py
+# Python 3.11.18
+1 [('Biscuit',), ('Pepper',)]
+2 [('Moss',), ('Biscuit',)]
+3 []
+4 [('Pepper',)]
+5 [('Biscuit',), ('Moss',)]
+6 [('Biscuit', 4), ('Juniper', None), ('Moss', 1), ('Pepper', 8)]
+[exit code 0]

@@ -1,0 +1,70 @@
+$ python tools_original.py
+# Python 3.11.18
+Traceback (most recent call last):
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2143, in _exec_insertmany_context
+    dialect.do_execute(
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: NOT NULL constraint failed: tools.note
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/hw_15a/tools_original.py", line 23, in <module>
+    session.commit()
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2035, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1316, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1290, in _prepare_impl
+    self.session.flush()
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4360, in flush
+    self._flush(objects)
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4495, in _flush
+    with util.safe_reraise():
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4456, in _flush
+    flush_context.execute()
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 465, in execute
+    rec.execute(self)
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 1144, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1464, in execute
+    return meth(
+           ^^^^^
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1889, in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2151, in _exec_insertmany_context
+    self._handle_dbapi_exception(
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2143, in _exec_insertmany_context
+    dialect.do_execute(
+  File "<venv>/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: tools.note
+[SQL: INSERT INTO tools (name, uses, note) VALUES (?, ?, ?) RETURNING id]
+[parameters: ('Drill', 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[exit code 1]

@@ -1,0 +1,7 @@
+$ python quantity_check.py
+# Python 3.11.18
+0
+30
+ValueError: too many
+True
+[exit code 0]

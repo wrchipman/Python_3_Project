@@ -1,0 +1,9 @@
+$ python predict.py
+# Python 3.11.18
+/ok ok
+/missing HTTPStatusError
+/moved HTTPStatusError
+/down HTTPStatusError
+/html JSONDecodeError
+/other ReadTimeout
+[exit code 0]

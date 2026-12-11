@@ -1,0 +1,7 @@
+$ mypy invites_original.py
+# Python 3.11.18
+invites_original.py:13: error: Missing key "seats" for TypedDict "Invite"  [typeddict-item]
+invites_original.py:13: error: Extra key "seat" for TypedDict "Invite"  [typeddict-unknown-key]
+invites_original.py:14: error: Incompatible types (expression has type "str", TypedDict item "seats" has type "int")  [typeddict-item]
+Found 3 errors in 1 file (checked 1 source file)
+[exit code 1]

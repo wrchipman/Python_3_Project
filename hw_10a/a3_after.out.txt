@@ -1,0 +1,8 @@
+$ python repair_ledger.py
+# Python 3.11.18
+4000
+4000
+4000
+4000
+4000
+[exit code 0]

@@ -1,0 +1,5 @@
+$ mypy --strict logged.py
+# Python 3.11.18
+logged.py:23: error: Argument 2 to "area" has incompatible type "str"; expected "int"  [arg-type]
+Found 1 error in 1 file (checked 1 source file)
+[exit code 1]

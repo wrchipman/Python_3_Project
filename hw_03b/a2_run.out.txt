@@ -1,0 +1,4 @@
+$ python tickets.py
+# Python 3.11.18
+4 1 50
+[exit code 0]

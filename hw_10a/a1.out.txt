@@ -1,0 +1,6 @@
+$ python lab_threads.py
+# Python 3.11.18
+run_in_turn: 1.80 s {'ada': 3, 'barbara': 7, 'grace': 5, 'guido': 5, 'ken': 3, 'linus': 5}
+run_overlapped: 0.30 s {'ada': 3, 'barbara': 7, 'grace': 5, 'guido': 5, 'ken': 3, 'linus': 5}
+run_one_by_one: 1.80 s {'ada': 3, 'barbara': 7, 'grace': 5, 'guido': 5, 'ken': 3, 'linus': 5}
+[exit code 0]

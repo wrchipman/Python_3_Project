@@ -1,0 +1,3 @@
+a2 :: python predict_queries.py
+a3 :: python check_schema.py
+a3_serves :: python serves_check.py

@@ -1,0 +1,6 @@
+$ python weather.py
+# Python 3.11.18
+([20.5, 21.0], 3)
+([20.5, 21.0], '3 readings skipped')
+([1.0], '0 readings skipped')
+[exit code 0]

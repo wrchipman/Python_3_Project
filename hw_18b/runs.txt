@@ -1,0 +1,3 @@
+a2_original :: python ../serve.py rooms_original a2_requests.json
+a2_fixed :: python ../serve.py rooms a2_requests.json
+a3 :: python ../serve.py cinema a3_requests.json

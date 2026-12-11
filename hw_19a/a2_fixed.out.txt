@@ -1,0 +1,15 @@
+$ NOTE_KEY=fern python ../serve.py notes a2_requests.json
+# Python 3.11.18
+POST /notes {'X-Note-Key': 'fern'} {"text": "hello", "id": 99}
+    201 {"id":1}
+GET /notes/1
+    200 {"text":"hello"}
+POST /notes {'X-Note-Key': 'moss'} {"text": "x"}
+    403 {"detail":"Wrong key"}
+DELETE /notes/1
+    422 loc=['header', 'x-note-key'] Field required
+DELETE /notes/1 {'X-Note-Key': 'fern'}
+    204 
+GET /notes/1
+    404 {"detail":"No such note"}
+[exit code 0]

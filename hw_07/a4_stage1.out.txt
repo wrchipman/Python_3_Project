@@ -1,0 +1,6 @@
+$ python a4_controller.py 1
+# Python 3.11.18
+--- stage 1
+live panels: 1
+table still reachable: [['a', 'oops']]
+[exit code 0]

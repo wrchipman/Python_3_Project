@@ -1,0 +1,5 @@
+$ mypy permits_break.py
+# Python 3.11.18
+permits_break.py:4: error: Property "days_left" defined in "Permit" is read-only  [misc]
+Found 1 error in 1 file (checked 1 source file)
+[exit code 1]

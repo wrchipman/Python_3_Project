@@ -1,0 +1,5 @@
+$ python one_failure.py raises
+# Python 3.11.18
+caught (ValueError('boom'),)
+[False, True] 0.05 s
+[exit code 0]

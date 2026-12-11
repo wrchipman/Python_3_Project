@@ -1,0 +1,25 @@
+$ pytest -v -p no:randomly -p no:cacheprovider test_shipping.py
+# Python 3.11.18
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python3
+hypothesis profile 'default'
+rootdir: <repo>
+configfile: pytest.ini
+plugins: asyncio-1.5.0, platformdirs-4.14.10, hypothesis-6.170.40, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 11 items
+
+test_shipping.py::test_price[light] PASSED                               [  9%]
+test_shipping.py::test_price[edge-1kg] PASSED                            [ 18%]
+test_shipping.py::test_price[just-over-1kg] PASSED                       [ 27%]
+test_shipping.py::test_price[edge-5kg] PASSED                            [ 36%]
+test_shipping.py::test_price[just-over-5kg] PASSED                       [ 45%]
+test_shipping.py::test_price[edge-20kg] PASSED                           [ 54%]
+test_shipping.py::test_price[express-1kg] PASSED                         [ 63%]
+test_shipping.py::test_price[express-5.5kg] PASSED                       [ 72%]
+test_shipping.py::test_rejected[zero] PASSED                             [ 81%]
+test_shipping.py::test_rejected[negative] PASSED                         [ 90%]
+test_shipping.py::test_rejected[too-heavy] PASSED                        [100%]
+
+============================== 11 passed in 0.08s ==============================
+[exit code 0]

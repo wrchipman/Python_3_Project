@@ -1,0 +1,5 @@
+a2_original :: kernprof -l -v parking_original.py && rm parking_original.py.lprof
+a2_round1 :: kernprof -l -v parking_round1.py && rm parking_round1.py.lprof
+a2_round2 :: kernprof -l -v parking_round2.py && rm parking_round2.py.lprof
+a3 :: python memory.py
+a4 :: python hit_rate.py

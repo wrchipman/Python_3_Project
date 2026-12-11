@@ -1,0 +1,6 @@
+[["POST","/notes",{"X-Note-Key":"fern"},{"text":"hello","id":99}],
+ ["GET","/notes/1"],
+ ["POST","/notes",{"X-Note-Key":"moss"},{"text":"x"}],
+ ["DELETE","/notes/1"],
+ ["DELETE","/notes/1",{"X-Note-Key":"fern"}],
+ ["GET","/notes/1"]]

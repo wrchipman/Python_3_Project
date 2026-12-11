@@ -1,0 +1,9 @@
+$ python break_tickets.py
+# Python 3.11.18
+--- missing case
+tickets.py:25: error: Argument 1 to "assert_never" has incompatible type "Literal['critical']"; expected "Never"  [arg-type]
+Found 1 error in 1 file (checked 1 source file)
+--- reassigned Final
+tickets.py:33: error: Cannot assign to final name "MAX_OPEN"  [misc]
+Found 1 error in 1 file (checked 1 source file)
+[exit code 0]

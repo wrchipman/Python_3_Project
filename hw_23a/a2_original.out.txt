@@ -1,0 +1,17 @@
+$ pytest -q -p no:randomly -p no:cacheprovider test_flawed_original.py 2>&1 | grep -E "Falsifying|distance_km=|cookies=|tray_size=|text=|^E +[A-Z][a-zA-Z]+Error|FAILED|passed|failed"
+# Python 3.11.18
+    @given(cookies=st.integers(min_value=0, max_value=500), tray_size=st.integers(min_value=1, max_value=24))
+    @given(cookies=st.integers(min_value=0, max_value=500), tray_size=st.integers(min_value=1, max_value=24))
+E           cookies=1,
+E           tray_size=2,
+    |     distance_km=-1.0,
+    |     distance_km=0.0,
+    @given(text=st.text())
+    @given(text=st.text())
+E       AssertionError: assert '!!' == '!'
+E           text='',
+FAILED test_flawed_original.py::test_trays_hold_all_cookies - assert (0 * 2) ...
+FAILED test_flawed_original.py::test_pace_is_positive - ExceptionGroup: Hypot...
+FAILED test_flawed_original.py::test_shout_is_idempotent - AssertionError: as...
+3 failed in 0.36s
+[exit code 0]

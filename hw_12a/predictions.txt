@@ -1,0 +1,11 @@
+one(): main continues / start c / start t / end c / c / end t / t
+  Hardest: "start t" comes after "start c". A task does not run until the current
+  coroutine yields, and awaiting step("c") directly runs it up to its sleep first.
+two(): start p / start q / start r / end r / end p / ['p', RuntimeError('q'), 'r']
+  Hardest: the result order. gather returns results in argument order, not in
+  finishing order.
+modified two(): start p / start q / start r / caught q / end r / end p
+  Nothing is lost except the printed result list. The first failure reaches the
+  caller at once, but gather does not cancel the siblings; they finish during the
+  final sleep. Without that sleep, asyncio.run would cancel them and lose
+  "end r" and "end p".

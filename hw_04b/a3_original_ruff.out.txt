@@ -1,0 +1,9 @@
+$ ruff check --output-format=concise kitchen_original.py
+# Python 3.11.18
+kitchen_original.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+kitchen_original.py:1:8: F401 [*] `os` imported but unused
+kitchen_original.py:5:35: B006 Do not use mutable data structures for parameter defaults
+kitchen_original.py:9:5: E722 Do not use bare `except`
+Found 4 errors.
+[*] 2 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).
+[exit code 1]

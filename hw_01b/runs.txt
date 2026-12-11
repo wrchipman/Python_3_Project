@@ -1,0 +1,3 @@
+a1 :: python a1_pantry_commands.py
+a2 :: python a2_check_rows.py
+a2_plain_except :: python a2_plain_except.py

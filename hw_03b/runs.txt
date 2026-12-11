@@ -1,0 +1,6 @@
+a2_mypy :: mypy tickets.py
+a2_run :: python tickets.py
+a2_breaks :: python break_tickets.py
+a3_mypy :: mypy reservations.py
+a3_run :: python reservations.py
+a3_breaks :: mypy reservations_break.py

@@ -1,0 +1,6 @@
+$ python kiln_original.py fire raku 2>&1 | grep -E "no glaze|Error"
+# Python 3.11.18
+no glaze named raku
+│    9 │   │   print(f"no glaze named {glaze}")                                │
+KeyError: 'raku'
+[exit code 0]

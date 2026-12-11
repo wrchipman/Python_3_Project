@@ -1,0 +1,10 @@
+$ python freeze_step1_original.py
+# Python 3.11.18
+blink 0.0
+blink 1.5
+blink 1.8
+blink 2.0
+blink 2.3
+blink 2.5
+[2.0, 3.0, 4.0] 2.8
+[exit code 0]

@@ -1,0 +1,11 @@
+$ python check.py
+# Python 3.11.18
+kennel_original.yml
+  triggers: ['push']
+  steps: ['actions/setup-python@v7', 'Everything']
+  python-version: 3.1
+kennel_fixed.yml
+  triggers: ['pull_request', 'push']
+  steps: ['actions/checkout@v7', 'actions/setup-python@v7', 'Install', 'Test', 'Lint']
+  python-version: '3.10'
+[exit code 0]

@@ -1,0 +1,6 @@
+a3_original :: mypy a3_original.py
+a3_fixed :: mypy a3_fixed.py
+a3_check :: mypy a3_check.py
+a4_run :: python a4_playlist.py
+a4_mypy :: mypy a4_playlist.py
+a4_check :: mypy a4_check.py

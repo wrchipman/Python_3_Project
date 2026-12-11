@@ -1,0 +1,8 @@
+$ mypy a4_check.py
+# Python 3.11.18
+a4_check.py:4: note: Revealed type is "a4_playlist.Song"
+a4_check.py:5: error: Argument 1 to "add" of "Playlist" has incompatible type "Podcast"; expected "Song"  [arg-type]
+a4_check.py:6: note: Revealed type is "a4_playlist.Song"
+a4_check.py:7: note: Revealed type is "a4_playlist.Track"
+Found 1 error in 1 file (checked 1 source file)
+[exit code 1]

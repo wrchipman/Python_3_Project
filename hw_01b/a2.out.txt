@@ -1,0 +1,12 @@
+$ python a2_check_rows.py
+# Python 3.11.18
+bad rows:
+LookupError 1
+  row 1: no quantity
+TypeError 1
+  beans: quantity must be a whole number
+ValueError 1
+  oats: quantity below zero
+good rows:
+done
+[exit code 0]

@@ -1,0 +1,5 @@
+$ pytest -q -p no:randomly -p no:cacheprovider "test_shipping.py::test_price[edge-5kg]"
+# Python 3.11.18
+.                                                                        [100%]
+1 passed in 0.08s
+[exit code 0]

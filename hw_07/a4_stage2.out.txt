@@ -1,0 +1,6 @@
+$ python a4_controller.py 2
+# Python 3.11.18
+--- stage 2
+live panels: 0
+failures[0] is a str -> could not convert string to float: 'oops'
+[exit code 0]

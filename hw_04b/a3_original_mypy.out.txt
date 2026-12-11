@@ -1,0 +1,7 @@
+$ mypy --strict --config-file= kitchen_original.py
+# Python 3.11.18
+kitchen_original.py:2: error: Skipping analyzing "humanfriendly": module is installed, but missing library stubs or py.typed marker  [import-untyped]
+kitchen_original.py:2: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+kitchen_original.py:5: error: Function is missing a type annotation  [no-untyped-def]
+Found 2 errors in 1 file (checked 1 source file)
+[exit code 1]

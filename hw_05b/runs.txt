@@ -1,0 +1,5 @@
+a2_run :: python weather.py
+a2_mypy :: mypy --strict weather.py
+a3_test :: python -m unittest -v test_scores
+a3_unprimed :: python unprimed.py
+a3_mypy :: mypy --strict scores.py test_scores.py

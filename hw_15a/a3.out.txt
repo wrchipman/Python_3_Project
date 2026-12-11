@@ -1,0 +1,10 @@
+$ python hikes.py
+# Python 3.11.18
+1
+2
+True
+False
+True
+False
+5.0 None
+[exit code 0]

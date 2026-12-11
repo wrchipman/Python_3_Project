@@ -1,0 +1,6 @@
+a2_mypy :: mypy permits.py
+a2_run :: python permits.py
+a2_break :: mypy permits_break.py
+a3_original_mypy :: mypy invites_original.py
+a3_fixed_mypy :: mypy invites_fixed.py
+a3_fixed_run :: python invites_fixed.py

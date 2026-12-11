@@ -1,0 +1,7 @@
+$ python checksum_timing.py
+# Python 3.11.18
+slow_checksum in a loop: 1.60 s
+slow_checksum with to_thread: 0.40 s
+busy_checksum in a loop: 0.91 s
+busy_checksum with to_thread: 0.84 s
+[exit code 0]

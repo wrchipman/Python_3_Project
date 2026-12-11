@@ -1,0 +1,6 @@
+$ mypy --strict packing_original.py
+# Python 3.11.18
+packing_original.py:6: error: Function is missing a type annotation  [no-untyped-def]
+packing_original.py:9: error: Function is missing a return type annotation  [no-untyped-def]
+Found 2 errors in 1 file (checked 1 source file)
+[exit code 1]

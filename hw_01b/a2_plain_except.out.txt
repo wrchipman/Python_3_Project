@@ -1,0 +1,16 @@
+$ python a2_plain_except.py
+# Python 3.11.18
+  + Exception Group Traceback (most recent call last):
+  |   File "<repo>/hw_01b/a2_plain_except.py", line 6, in <module>
+  |     validate_rows(BAD)
+  |   File "<repo>/hw_01b/a2_check_rows.py", line 16, in validate_rows
+  |     raise ExceptionGroup("invalid rows", problems)
+  | ExceptionGroup: invalid rows (3 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | LookupError: row 1: no quantity
+    +---------------- 2 ----------------
+    | TypeError: beans: quantity must be a whole number
+    +---------------- 3 ----------------
+    | ValueError: oats: quantity below zero
+    +------------------------------------
+[exit code 1]

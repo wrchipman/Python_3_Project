@@ -1,0 +1,6 @@
+$ python appointment.py
+# Python 3.11.18
+3
+String should have at least 2 characters
+client_name='Bo' hour=9 duration_minutes=30
+[exit code 0]

@@ -1,0 +1,5 @@
+$ python tools_fixed.py
+# Python 3.11.18
+Drill 1
+Left rail is bent
+[exit code 0]

@@ -1,0 +1,5 @@
+1. threads - only 4 s of the 150 s is CPU, so almost all of it is waiting that threads can overlap.
+2. processes - 119 of 120 s is CPU in pure Python, so only separate processes get past the GIL.
+3. stay single - 0.01 s is too small for any model's overhead to pay back.
+4. event loop - 10,000 mostly idle connections use 25 s of CPU in 900 s, far too many to give a thread each.
+5. split the job - download with threads (CPU 5 s of 200 s is waiting), shrink with processes (CPU 295 s of 300 s is computing).

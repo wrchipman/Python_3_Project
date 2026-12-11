@@ -1,0 +1,9 @@
+$ python ../serve.py rooms a2_requests.json
+# Python 3.11.18
+GET /rooms/101
+    200 {"number":101,"floor":1,"rate":120.0}
+GET /rooms/999
+    404 {"detail":"No such room"}
+GET /rooms/cheapest
+    200 {"number":101,"floor":1,"rate":120.0}
+[exit code 0]

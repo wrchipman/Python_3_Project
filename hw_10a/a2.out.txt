@@ -1,0 +1,13 @@
+$ python lab_lock_scope.py
+# Python 3.11.18
+process_order_slow: revenue 400, 4.02 s
+process_order_fast: revenue 400, 0.50 s
+process_order_slow: revenue 400, 4.01 s
+process_order_fast: revenue 400, 0.50 s
+process_order_slow: revenue 400, 4.02 s
+process_order_fast: revenue 400, 0.50 s
+process_order_slow: revenue 400, 4.02 s
+process_order_fast: revenue 400, 0.50 s
+process_order_slow: revenue 400, 4.02 s
+process_order_fast: revenue 400, 0.50 s
+[exit code 0]

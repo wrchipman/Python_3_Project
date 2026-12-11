@@ -1,0 +1,16 @@
+# "latest" would change Python versions under you, and the full image is far larger.
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copying everything first made any source edit reinstall all the requirements.
+COPY requirements.txt .
+# A key written with ENV stayed in the image for anyone who has it (the line is removed).
+RUN pip install --no-cache-dir -r requirements.txt
+
+# The source arrives after the requirements layer, so edits only repeat this install.
+COPY . .
+RUN pip install --no-cache-dir --no-deps .
+
+# Shell form hid stop signals from the app, and 127.0.0.1 is unreachable from outside.
+CMD ["tideboard", "serve", "--host", "0.0.0.0"]

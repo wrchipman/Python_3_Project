@@ -1,0 +1,17 @@
+$ env -u PLANT_DB SWAP_KEY=fern python ../serve.py plants a3_requests.json
+# Python 3.11.18
+GET /plants/2
+    200 {"name":"Basil","db":"data/plants.db"}
+GET /plants?limit=abc
+    422 loc=['query', 'limit'] Input should be a valid integer, unable to parse string as an integer
+POST /plants {'X-Swap-Key': 'fern'} {"name": "Aloe", "size": 3}
+    201 {"id":3,"name":"Aloe"}
+POST /plants {'X-Swap-Key': 'moss'} {"name": "Aloe", "size": 3}
+    403 {"detail":"Wrong key"}
+POST /plants {"name": "Aloe", "size": 3}
+    422 loc=['header', 'x-swap-key'] Field required
+POST /plants {'X-Swap-Key': 'fern'} {"name": "Aloe"}
+    422 loc=['body', 'size'] Field required
+POST /plants {'X-Swap-Key': 'fern'} {"name": "Aloe", "size": 3, "id": 99}
+    201 {"id":4,"name":"Aloe"}
+[exit code 0]

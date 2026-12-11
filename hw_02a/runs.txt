@@ -1,0 +1,6 @@
+a2_original :: mypy a2_original.py
+a2_fixed :: mypy a2_fixed.py
+a2_check :: mypy a2_check.py
+a3 :: mypy a3_original.py
+a4_run :: python a4_group_by.py
+a4_mypy :: mypy a4_group_by.py a4_check.py

@@ -1,0 +1,2 @@
+a2_good :: python a2_read_pyproject.py a2_pantry.toml
+a2_broken :: python a2_read_pyproject.py a2_broken.toml

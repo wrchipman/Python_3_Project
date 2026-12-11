@@ -1,0 +1,5 @@
+1. 200 {"class_id":5,"spots":1,"waitlist":false}
+2. 200 {"class_id":5,"spots":2,"waitlist":true}
+3. 422 loc query, spots
+4. 422 loc path, class_id: /classes/{class_id} was registered first, so "today" is read as an id.
+5. 200 {"class_id":5,"spots":1,"waitlist":false}: that route declares no day parameter, so it is ignored.

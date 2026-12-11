@@ -1,0 +1,3 @@
+$ python kiln.py fire raku 2>/dev/null
+# Python 3.11.18
+[exit code 1]

@@ -1,0 +1,5 @@
+$ python titles.py
+# Python 3.11.18
+original: (ValueError('bad isbn 1234'),)
+fixed: (['Title 501', None, 'Title 502'], ['1234'])
+[exit code 0]

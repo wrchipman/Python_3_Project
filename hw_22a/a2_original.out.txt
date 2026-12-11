@@ -1,0 +1,27 @@
+$ pytest -q -p no:randomly -p no:cacheprovider test_pantry_original.py
+# Python 3.11.18
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+______________________________ test_enough_flour _______________________________
+
+    def test_enough_flour():
+        with patch("supplier.fetch_stock", return_value={"flour": 5}):
+>           assert pantry.can_bake({"flour": 2}) is True
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_pantry_original.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pantry.py:6: in can_bake
+    stock = fetch_stock()
+            ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def fetch_stock() -> dict[str, int]:
+>       raise RuntimeError("real warehouse")
+E       RuntimeError: real warehouse
+
+supplier.py:2: RuntimeError
+=========================== short test summary info ============================
+FAILED test_pantry_original.py::test_enough_flour - RuntimeError: real warehouse
+1 failed, 1 passed in 0.09s
+[exit code 1]

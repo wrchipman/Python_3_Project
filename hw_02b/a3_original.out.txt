@@ -1,0 +1,5 @@
+$ mypy a3_original.py
+# Python 3.11.18
+a3_original.py:21: error: "T" has no attribute "pages"  [attr-defined]
+Found 1 error in 1 file (checked 1 source file)
+[exit code 1]

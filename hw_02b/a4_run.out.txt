@@ -1,0 +1,4 @@
+$ python a4_playlist.py
+# Python 3.11.18
+Dusk ['Dawn', 'Dusk']
+[exit code 0]

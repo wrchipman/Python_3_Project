@@ -1,0 +1,11 @@
+$ python trace_states.py
+# Python 3.11.18
+GEN_CREATED
+Ana
+GEN_SUSPENDED
+Raj
+2
+GEN_CLOSED
+empty
+GEN_CREATED
+[exit code 0]

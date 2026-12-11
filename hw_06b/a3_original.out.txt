@@ -1,0 +1,4 @@
+$ python registry_original.py
+# Python 3.11.18
+['', 'csv']
+[exit code 0]

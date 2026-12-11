@@ -1,0 +1,6 @@
+$ python logged_run.py
+# Python 3.11.18
+calling area
+calling area
+6 area
+[exit code 0]

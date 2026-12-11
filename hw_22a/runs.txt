@@ -1,0 +1,5 @@
+a1 :: pytest -v -p no:randomly -p no:cacheprovider test_garden.py
+a2_original :: pytest -q -p no:randomly -p no:cacheprovider test_pantry_original.py
+a2_fixed :: pytest -v -p no:randomly -p no:cacheprovider test_pantry.py
+a2_reversed :: pytest -v -p no:randomly -p no:cacheprovider "test_pantry.py::test_real_supplier_is_untouched" "test_pantry.py::test_missing_eggs" "test_pantry.py::test_enough_flour"
+a3 :: pytest -v -p no:randomly -p no:cacheprovider test_uploader.py

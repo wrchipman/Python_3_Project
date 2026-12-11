@@ -1,0 +1,4 @@
+a4_original :: python kiln_original.py fire raku 2>&1 | grep -E "no glaze|Error"
+a4_test :: pytest -v -p no:randomly -p no:cacheprovider test_kiln.py
+a4_mypy :: mypy --strict kiln.py test_kiln.py
+a4_quiet :: python kiln.py fire raku 2>/dev/null

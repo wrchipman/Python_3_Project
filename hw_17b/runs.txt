@@ -1,0 +1,4 @@
+a2_test :: python -m unittest -v test_flaky_fix
+a2_mypy :: mypy --strict flaky_fix.py test_flaky_fix.py
+a3_test :: python -m unittest -v test_ttl_cache
+a3_mypy :: mypy --strict ttl_cache.py test_ttl_cache.py

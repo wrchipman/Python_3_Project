@@ -1,0 +1,25 @@
+$ python predict_async.py
+# Python 3.11.18
+--- one
+main continues
+start c
+start t
+end c
+c
+end t
+t
+--- two
+start p
+start q
+start r
+end r
+end p
+['p', RuntimeError('q'), 'r']
+--- two_modified
+start p
+start q
+start r
+caught q
+end r
+end p
+[exit code 0]

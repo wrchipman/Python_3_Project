@@ -1,0 +1,2 @@
+a4_lint :: cd scratch_repo && ruff check --no-cache .
+a4_tests :: cd scratch_repo && pytest -q -p no:randomly -p no:cacheprovider

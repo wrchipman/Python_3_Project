@@ -1,0 +1,5 @@
+a2_original_mypy :: mypy --strict packing_original.py
+a2_mypy :: mypy --strict packing.py test_packing.py
+a2_test :: python -m unittest -v test_packing
+a3_run :: python trace_states.py
+a3_mypy :: mypy --strict trace_states.py

@@ -1,0 +1,6 @@
+1. 200 {"seedlings":4}
+2. 409 {"detail":"Bench 2 is full"}
+3. 500 (KeyError, no handler for it)
+4. 422 path, bench
+5. KeyError raised into the test: without "with", the lifespan never ran
+6. 200 {"seedlings":4}

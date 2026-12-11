@@ -1,0 +1,4 @@
+a1 :: python ../serve.py predict_classes a1_requests.json
+a2_original :: python ../serve.py pantry_original a2_requests.json
+a2_fixed :: python ../serve.py pantry a2_requests.json
+a3 :: python appointment.py

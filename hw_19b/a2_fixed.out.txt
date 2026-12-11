@@ -1,0 +1,7 @@
+$ python ../serve.py seats a2_requests.json
+# Python 3.11.18
+GET /seats/A1
+    200 {"seat":"A1"}
+GET /seats/A2
+    409 {"detail":"Seat A2 is taken"}
+[exit code 0]

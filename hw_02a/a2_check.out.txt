@@ -1,0 +1,7 @@
+$ mypy a2_check.py
+# Python 3.11.18
+a2_check.py:3: note: Revealed type is "str"
+a2_check.py:4: error: "int" has no attribute "upper"  [attr-defined]
+a2_check.py:5: note: Revealed type is "list[int]"
+Found 1 error in 1 file (checked 1 source file)
+[exit code 1]

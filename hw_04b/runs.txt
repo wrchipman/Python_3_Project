@@ -1,0 +1,6 @@
+a2_demo :: bash a2_demo.sh
+a3_original_ruff :: ruff check --output-format=concise kitchen_original.py
+a3_original_mypy :: mypy --strict --config-file= kitchen_original.py
+a3_ruff :: ruff check kitchen.py
+a3_mypy :: mypy --strict kitchen.py
+a3_run :: python kitchen_check.py

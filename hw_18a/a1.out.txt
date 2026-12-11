@@ -1,0 +1,13 @@
+$ python ../serve.py predict_classes a1_requests.json
+# Python 3.11.18
+GET /classes/5
+    200 {"class_id":5,"spots":1,"waitlist":false}
+GET /classes/5?spots=2&waitlist=true
+    200 {"class_id":5,"spots":2,"waitlist":true}
+GET /classes/5?spots=two
+    422 loc=['query', 'spots'] Input should be a valid integer, unable to parse string as an integer
+GET /classes/today
+    422 loc=['path', 'class_id'] Input should be a valid integer, unable to parse string as an integer
+GET /classes/5?day=2025-03-01
+    200 {"class_id":5,"spots":1,"waitlist":false}
+[exit code 0]

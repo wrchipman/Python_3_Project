@@ -1,0 +1,4 @@
+a2_unlocked :: python checkins.py unlocked
+a2_locked :: python checkins.py locked
+a3 :: python print_room.py
+a4 :: python pickles.py

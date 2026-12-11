@@ -1,0 +1,5 @@
+a2_run :: python flags.py
+a2_mypy :: mypy --strict flags.py
+a3_original :: python registry_original.py
+a3_misspelled :: python registry_misspelled.py
+a3_fixed :: python registry_fixed.py

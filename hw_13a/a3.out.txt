@@ -1,0 +1,4 @@
+$ python fuel.py
+# Python 3.11.18
+[1.5, None, 1.5] 0.50 s
+[exit code 0]

@@ -1,0 +1,11 @@
+$ python ../serve.py benches a3_requests.json
+# Python 3.11.18
+GET /benches/1
+    200 {"seedlings":4}
+GET /benches/2
+    409 {"detail":"Bench 2 is full"}
+GET /benches/5
+    500 Internal Server Error
+GET /benches/one
+    422 loc=['path', 'bench'] Input should be a valid integer, unable to parse string as an integer
+[exit code 0]

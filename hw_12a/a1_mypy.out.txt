@@ -1,0 +1,4 @@
+$ mypy --strict predict_async.py
+# Python 3.11.18
+Success: no issues found in 1 source file
+[exit code 0]

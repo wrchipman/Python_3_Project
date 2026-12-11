@@ -1,0 +1,3 @@
+a1 :: python predict.py
+a2_run :: python status_check.py
+a2_mypy :: mypy --strict status_check.py

@@ -1,0 +1,3 @@
+a2_original :: pytest -q -p no:randomly -p no:cacheprovider test_flawed_original.py 2>&1 | grep -E "Falsifying|distance_km=|cookies=|tray_size=|text=|^E +[A-Z][a-zA-Z]+Error|FAILED|passed|failed"
+a2_fixed :: pytest -q -p no:randomly -p no:cacheprovider test_flawed_fixed.py
+a3 :: pytest -q -p no:randomly -p no:cacheprovider --hypothesis-seed=0 test_predict.py 2>&1 | grep -E "Falsifying|n=|s=|a=|b=|xs=|passed|failed"

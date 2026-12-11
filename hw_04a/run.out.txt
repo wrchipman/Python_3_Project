@@ -1,0 +1,8 @@
+$ python check.py
+# Python 3.11.18
+6.2
+{'temp': 24.0, 'humidity': 60.5}
+ValueError: high must be a number
+ValueError: settings must be an object
+ValueError: temp must be a number
+[exit code 0]

@@ -1,0 +1,7 @@
+a2_original :: pytest -q -p no:randomly -p no:cacheprovider kiln_original.py
+a2_original_mypy :: mypy --strict kiln_original.py
+a2_fixed :: pytest -v -p no:randomly -p no:cacheprovider test_kiln_fixed.py
+a2_mypy :: mypy --strict test_kiln_fixed.py
+a3_test :: pytest -v -p no:randomly -p no:cacheprovider test_shipping.py
+a3_one_row :: pytest -q -p no:randomly -p no:cacheprovider "test_shipping.py::test_price[edge-5kg]"
+a3_mypy :: mypy --strict shipping.py test_shipping.py

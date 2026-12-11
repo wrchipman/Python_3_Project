@@ -1,0 +1,8 @@
+$ python sensors_original.py
+# Python 3.11.18
+<repo>/hw_12a/sensors_original.py:13: RuntimeWarning: coroutine 'announce' was never awaited
+  announce("alpha")
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+alpha:ok beta:ok gamma:ok
+0.9
+[exit code 0]

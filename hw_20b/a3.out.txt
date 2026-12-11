@@ -1,0 +1,8 @@
+$ python predict.py
+# Python 3.11.18
+TypeError
+ValueError
+None
+43
+4
+[exit code 0]

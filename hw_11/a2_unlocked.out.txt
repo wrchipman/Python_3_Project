@@ -1,0 +1,8 @@
+$ python checkins.py unlocked
+# Python 3.11.18
+39281
+40716
+37769
+49005
+43296
+[exit code 0]

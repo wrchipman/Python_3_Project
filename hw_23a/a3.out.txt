@@ -1,0 +1,9 @@
+$ pytest -q -p no:randomly -p no:cacheprovider --hypothesis-seed=0 test_predict.py 2>&1 | grep -E "Falsifying|n=|s=|a=|b=|xs=|passed|failed"
+# Python 3.11.18
+E           n=1000,
+E           s='000',
+E           a=5,
+E           b=10,
+E           xs=['fish', 'fish', 'fish'],
+4 failed in 0.16s
+[exit code 0]

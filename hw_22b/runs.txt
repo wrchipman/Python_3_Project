@@ -1,0 +1,5 @@
+a2_test :: pytest -v -p no:randomly -p no:cacheprovider test_aquarium.py
+a2_mypy :: mypy --strict aquarium.py test_aquarium.py
+a3_original :: pytest -q -p no:randomly -p no:cacheprovider test_bakery_original.py
+a3_fixed :: pytest -v -p no:randomly -p no:cacheprovider test_bakery.py
+a3_reversed :: pytest -v -p no:randomly -p no:cacheprovider test_bakery.py::test_oven_raises_without_fake test_bakery.py::test_settle_times_out test_bakery.py::test_oven_reading

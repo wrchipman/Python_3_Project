@@ -1,0 +1,2 @@
+a2_check :: python quantity_check.py
+a3_run :: python stamps_original.py

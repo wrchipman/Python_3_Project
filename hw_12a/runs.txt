@@ -1,0 +1,6 @@
+a1_run :: python predict_async.py
+a1_mypy :: mypy --strict predict_async.py
+a2_original :: python sensors_original.py
+a2_original_mypy :: mypy --strict sensors_original.py
+a2_fixed :: python fix_sensors.py
+a2_mypy :: mypy --strict fix_sensors.py

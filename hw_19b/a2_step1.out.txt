@@ -1,0 +1,4 @@
+$ python -c "import seats_step1" 2>&1 | tail -1
+# Python 3.11.18
+TypeError: lifespan() missing 1 required positional argument: 'app'
+[exit code 0]

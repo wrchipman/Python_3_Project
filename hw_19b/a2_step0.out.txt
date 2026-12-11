@@ -1,0 +1,4 @@
+$ python -c "import seats_original" 2>&1 | tail -1
+# Python 3.11.18
+AttributeError: 'APIRouter' object has no attribute 'add_exception_handler'. Did you mean: 'add_event_handler'?
+[exit code 0]

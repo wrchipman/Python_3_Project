@@ -1,0 +1,7 @@
+1. 200 {"name":"Basil","db":"data/plants.db"}
+2. 422 query, limit
+3. 201 {"id":3,"name":"Aloe"}
+4. 403 Wrong key
+5. 422 header, x-swap-key (a required header that is missing fails validation, not the key check)
+6. 422 body, size
+7. 201 {"id":4,"name":"Aloe"}: the extra id is ignored

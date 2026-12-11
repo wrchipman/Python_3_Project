@@ -1,0 +1,8 @@
+$ python status_check.py
+# Python 3.11.18
+/good -> ok: calm
+/missing -> status 404
+/slow -> timeout
+/down -> no response
+/html -> bad reply
+[exit code 0]

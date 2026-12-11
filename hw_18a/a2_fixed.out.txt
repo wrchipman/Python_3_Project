@@ -1,0 +1,13 @@
+$ python ../serve.py pantry a2_requests.json
+# Python 3.11.18
+GET /items/low
+    200 {"low":["flour","oats"]}
+GET /items?limit=2
+    200 {"items":["rice","beans"]}
+GET /items?limit=2&page=2
+    200 {"items":["flour","oats"]}
+GET /items?page=0
+    422 loc=['query', 'page'] Input should be greater than or equal to 1
+GET /items/3
+    200 {"item_id":3}
+[exit code 0]

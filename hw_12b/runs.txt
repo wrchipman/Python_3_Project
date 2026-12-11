@@ -1,0 +1,8 @@
+a2_step1 :: python freeze_step1_original.py
+a2_step3 :: python freeze_step3_fixed.py
+a2_step4 :: python freeze_step4_checksum.py
+a2_final :: python async_freeze.py
+a2_mypy :: mypy --strict async_freeze.py
+a3_run :: python log_errors.py
+a3_overlap :: python log_overlap_check.py
+a3_mypy :: mypy --strict log_errors.py

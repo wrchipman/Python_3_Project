@@ -1,0 +1,5 @@
+1. /tmp/x.txt - an absolute segment throws away everything before it.
+2. True - a string prefix test says reports-old is inside reports.
+3. /data/x.txt - resolve() applies the "..".
+4. a; echo b - a list argument is not parsed by a shell, so echo gets one argument.
+5. SELECT 1 FROM t WHERE n = 'x' OR 1=1 --' - the quote in the value ends the literal.

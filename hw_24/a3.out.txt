@@ -1,0 +1,8 @@
+$ python memory.py
+# Python 3.11.18
+load_weights    n= 100000 peak     3126.0 KiB
+load_weights    n= 200000 peak     6271.3 KiB
+stream_weights  n= 100000 peak        0.3 KiB
+stream_weights  n= 200000 peak        0.3 KiB
+top growth: line 19: CACHE[key] = [float(i) for i in range(1000)]  (+62.7 MiB)
+[exit code 0]

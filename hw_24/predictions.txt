@@ -1,0 +1,3 @@
+load_weights: about 3 MB at 100,000 and about 6 MB at 200,000 (an 8-byte slot plus a 24-byte float each)
+stream_weights: under 10 KB at both sizes
+remember_weight after 2,000 keys: the line that builds and stores the list

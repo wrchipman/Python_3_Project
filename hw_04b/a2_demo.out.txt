@@ -1,0 +1,51 @@
+$ bash a2_demo.sh
+# Python 3.11.18
+=== first attempt
+ruff (legacy alias)......................................................Failed
+- hook id: ruff
+- exit code: 1
+- files were modified by this hook
+
+B006 Do not use mutable data structures for parameter defaults
+ --> scratch.py:3:43
+  |
+3 | def remember(item: str, seen: list[str] = []) -> list[str]:
+  |                                           ^^
+4 |     try:
+5 |         seen.append(item)
+  |
+help: Replace with `None`; initialize within function
+  |
+2 |
+  - def remember(item: str, seen: list[str] = []) -> list[str]:
+3 + def remember(item: str, seen: list[str] = None) -> list[str]:
+4 +     if seen is None:
+5 +         seen = []
+6 |     try:
+  |
+note: This is an unsafe fix and may change runtime behavior
+
+E722 Do not use bare `except`
+ --> scratch.py:6:5
+  |
+4 |     try:
+5 |         seen.append(item)
+6 |     except:
+  |     ^^^^^^
+7 |         pass
+8 |     return seen
+  |
+
+Found 3 errors (1 fixed, 2 remaining).
+1 unsafe fix available with `--fix --unsafe-fixes`.
+
+mypy.....................................................................Passed
+=== git status after it
+A  .pre-commit-config.yaml
+A  pyproject.toml
+AM scratch.py
+=== second attempt, after repairing by hand
+ruff (legacy alias)......................................................Passed
+mypy.....................................................................Passed
+add scratch
+[exit code 0]

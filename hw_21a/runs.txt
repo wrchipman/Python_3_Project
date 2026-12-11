@@ -1,0 +1,6 @@
+a2_original :: pytest -q -p no:randomly -p no:cacheprovider greenhouse_original.py
+a2_fixed :: pytest -s -v -p no:randomly -p no:cacheprovider test_greenhouse_fixed.py
+a2_alone :: pytest -q -p no:randomly -p no:cacheprovider test_greenhouse_fixed.py::test_starts_empty
+a2_mypy :: mypy --strict test_greenhouse_fixed.py
+a3_alone :: pytest -s -q -p no:randomly -p no:cacheprovider bakery_fixtures.py::test_rise
+a3_file :: pytest -s -q -p no:randomly -p no:cacheprovider bakery_fixtures.py

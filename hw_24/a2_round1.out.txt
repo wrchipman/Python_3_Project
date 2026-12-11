@@ -1,0 +1,26 @@
+$ kernprof -l -v parking_round1.py && rm parking_round1.py.lprof
+# Python 3.11.18
+30000 T00001: 0.40
+Wrote profile results to 'parking_round1.py.lprof'
+Timer unit: 1e-06 s
+
+Total time: 0.0971231 s
+File: parking_round1.py
+Function: build_fee_report at line 5
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+     5                                           @profile
+     6                                           def build_fee_report(tickets, lost_tickets):
+     7         1          0.3      0.3      0.0      lines = []
+     8         1        168.2    168.2      0.2      lost = set(lost_tickets)
+     9     30001       4226.7      0.1      4.4      for ticket_id, minutes, kind in tickets:
+    10     30000       3844.7      0.1      4.0          if ticket_id in lost:
+    11      3000        898.2      0.3      0.9              lines.append(f"{ticket_id}: lost ticket, flat fee 40.00")
+    12      3000        235.3      0.1      0.2              continue
+    13     27000      67428.4      2.5     69.4          rate = json.loads(RATES_JSON)[kind]
+    14     27000      10047.6      0.4     10.3          fee = round(minutes / 60 * rate, 2)
+    15     27000      10273.6      0.4     10.6          lines.append(f"{ticket_id}: {fee:.2f}")
+    16         1          0.1      0.1      0.0      return lines
+
+[exit code 0]

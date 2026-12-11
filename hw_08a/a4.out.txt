@@ -1,0 +1,8 @@
+$ python reading_list.py
+# Python 3.11.18
+computing total
+350
+350
+computing total
+250
+[exit code 0]

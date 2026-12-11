@@ -1,0 +1,5 @@
+$ mypy a2_original.py
+# Python 3.11.18
+a2_original.py:12: error: List comprehension has incompatible type List[U]; expected List[T]  [misc]
+Found 1 error in 1 file (checked 1 source file)
+[exit code 1]

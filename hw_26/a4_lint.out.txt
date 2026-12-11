@@ -1,0 +1,4 @@
+$ cd scratch_repo && ruff check --no-cache .
+# Python 3.11.18
+All checks passed!
+[exit code 0]
