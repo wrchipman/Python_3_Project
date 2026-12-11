@@ -7,6 +7,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from dashboard.api.dependencies import get_transaction_repository, verify_api_key
+from dashboard.api.routes.accounts import invalidate_cached_transactions
 from dashboard.importing import import_statements_async
 from dashboard.repository import TransactionRepository
 from dashboard.security import sanitize_filename
@@ -31,4 +32,5 @@ async def trigger_import(
             path.write_bytes(await upload.read())
             paths.append(path)
         _, failed = await import_statements_async(paths, repo, account_id)
+    invalidate_cached_transactions(account_id)
     return {"imported": len(paths) - len(failed), "failed": len(failed)}

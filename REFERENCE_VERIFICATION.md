@@ -514,3 +514,37 @@ CI workflow: parsed as YAML; its install, tests, type check and lint commands we
 in a clean clone with a new virtual environment (111 passed, 3 skipped without sample
 data; mypy and ruff clean; run before SQLAlchemy was bounded below 2.1). Never run on GitHub.
 The round-trip test was shown to fail when serialize loses the category.
+
+## lesson_24
+
+- PASS editable install
+- PASS import every module
+- PASS pytest
+- PASS CLI starts and exits
+- PASS mypy --strict src/dashboard
+- PASS ruff check src/dashboard
+- PASS L_01_99
+- PASS L_03_99
+- PASS L_04_99
+- PASS L_05_99
+- PASS L_06_99
+- PASS L_07_99
+- PASS L_08_99
+- PASS L_09_99
+- PASS L_11_99
+- PASS L_12_99
+- PASS L_14_99
+- PASS L_15_99
+- PASS L_16_99
+- PASS L_16_99_l02
+- PASS L_16_99_mig
+- PASS L_18_99
+- PASS L_19_99
+- PASS L_20_99
+- PASS L_21_99
+- PASS L_22_99
+- PASS L_23_99
+- PASS L_24_99
+
+Measurements are in docs/PERFORMANCE_NOTES.md. Import 71.1 s -> 11.0 s; list endpoint
+median 164.0 ms -> 9.8 ms. tracemalloc was run after the fix only.

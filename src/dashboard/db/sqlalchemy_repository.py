@@ -8,8 +8,8 @@ from sqlalchemy.orm import Session
 
 from dashboard.base_account import BaseAccount
 from dashboard.db import queries
-from dashboard.db.mapping import model_to_account, model_to_transaction
-from dashboard.db.models import AccountModel, TransactionModel
+from dashboard.db.mapping import model_to_account, model_to_transaction, transaction_to_model
+from dashboard.db.models import AccountModel, CategoryModel, TransactionModel
 from dashboard.errors import AccountNotFoundError
 from dashboard.transaction import Transaction
 
@@ -23,8 +23,16 @@ class SqlAlchemyTransactionRepository:
             queries.insert_transaction(session, transaction)
 
     def add_batch(self, transactions: list[Transaction]) -> None:
+        # One lookup for all categories and one flush for all rows, not one of
+        # each per transaction. Closing without commit rolls everything back.
+        names = {transaction.category for transaction in transactions}
+        known = select(CategoryModel.name).where(CategoryModel.name.in_(names))
         with self._sessions() as session:
-            queries.insert_transactions_atomic(session, transactions)
+            missing = names - set(session.scalars(known))
+            session.add_all(CategoryModel(name=name) for name in missing)
+            session.flush()
+            session.add_all(transaction_to_model(transaction) for transaction in transactions)
+            session.commit()
 
     def get_by_account(self, account_id: str) -> list[Transaction]:
         statement = (

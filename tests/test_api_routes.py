@@ -42,3 +42,16 @@ def test_create_transaction_route(
     )
     assert response.status_code == 200
     assert [t.amount for t in sqlalchemy_repository.get_by_account(account.id)] == [12.5]
+
+
+def test_post_invalidates_the_cached_list(
+    client: TestClient, sqlalchemy_account_repository: AccountRepository
+) -> None:
+    account = Account("Checking", "checking", 100.0)
+    sqlalchemy_account_repository.add(account)
+    url = f"/accounts/{account.id}/transactions"
+    body = {"amount": 1.0, "category": "Dining", "date": "2026-01-15"}
+    assert client.get(url).json() == []
+    assert client.get(url).json() == []
+    client.post(url, json=body, headers={"X-API-Key": API_KEY}).raise_for_status()
+    assert len(client.get(url).json()) == 1

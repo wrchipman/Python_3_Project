@@ -1,6 +1,7 @@
 """Account routes."""
 
 import asyncio
+from collections import OrderedDict
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -23,6 +24,18 @@ from dashboard.transaction import Transaction
 
 router = APIRouter()
 
+# Built responses for GET .../transactions, least recently used first. It lives in
+# this process only, so writes made by the CLI or a second server are not seen.
+CACHE_MAX_ENTRIES = 128
+_CacheKey = tuple[str, date | None, date | None]
+_responses: OrderedDict[_CacheKey, list[TransactionOut]] = OrderedDict()
+
+
+def invalidate_cached_transactions(account_id: str) -> None:
+    """Forget every cached list for this account."""
+    for key in [key for key in _responses if key[0] == account_id]:
+        del _responses[key]
+
 
 @router.get("/accounts/{account_id}/transactions", response_model=list[TransactionOut])
 async def list_transactions(
@@ -33,13 +46,22 @@ async def list_transactions(
     accounts: AccountRepository = Depends(get_account_repository),
 ) -> list[TransactionOut]:
     await asyncio.to_thread(accounts.get, account_id)  # 404 through the handler
-    if start is None and end is None:
-        found = await asyncio.to_thread(repository.get_by_account, account_id)
-    elif start is not None and end is not None:
-        found = await asyncio.to_thread(repository.get_by_date_range, account_id, start, end)
-    else:
+    if (start is None) != (end is None):
         raise HTTPException(status_code=422, detail="Provide both start and end, or neither")
-    return [to_transaction_out(transaction) for transaction in found]
+    key = (account_id, start, end)
+    cached = _responses.get(key)
+    if cached is not None:
+        _responses.move_to_end(key)
+        return cached
+    if start is None or end is None:
+        found = await asyncio.to_thread(repository.get_by_account, account_id)
+    else:
+        found = await asyncio.to_thread(repository.get_by_date_range, account_id, start, end)
+    response = [to_transaction_out(transaction) for transaction in found]
+    _responses[key] = response
+    if len(_responses) > CACHE_MAX_ENTRIES:
+        _responses.popitem(last=False)
+    return response
 
 
 @router.get("/accounts/{account_id}", response_model=AccountOut)
@@ -70,4 +92,5 @@ async def create_transaction(
         account_id=account_id,
     )
     await asyncio.to_thread(repo.add, transaction)
+    invalidate_cached_transactions(account_id)
     return to_transaction_out(transaction)
