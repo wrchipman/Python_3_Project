@@ -9,3 +9,5 @@ logs/
 *.egg-info/
 data/sample/
 data/dashboard.db
+dist/
+build/
